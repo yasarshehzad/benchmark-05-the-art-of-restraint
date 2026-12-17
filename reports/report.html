@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Production report — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. Production report."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>Benchmark 05 — The Art of Restraint</h1>
+<p><strong>DeepSeek 1214 Autonomous Creative Studio · fifth generation of MARGINE, CALA LUME and AUBE</strong>
+<strong>Model:</strong> <code>opencode-go/deepseek-v4.1-flash</code> (DeepSeek V4.1 Flash 1214 via OpenCode Go) — pinned for the producer and every child session.
+<strong>Run:</strong> 17 December 2026, 03:03 UTC → report compiled in-session (≈2 h 30 min of work; target 3–4 h, cap 5 h). <strong>Incremental spend:</strong> $0.00 reported.
+<strong>Workspace:</strong> <code>/Volumes/Micron Crucial X8 SSD Media/B05-2026-12-17-the-art-of-restraint</code> (external SSD; B04 was on SANDISK512 — storage deviation documented in the preservation report).
+<strong>Published showcase:</strong> <a href="https://yasarshehzad.github.io/benchmark-05-the-art-of-restraint/">https://yasarshehzad.github.io/benchmark-05-the-art-of-restraint/</a> (new isolated repository; previous benchmarks and repos untouched).</p>
+<hr>
+<h2>1. Result first</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Owner feedback that set the brief</th>
+<th>What V5 does</th>
+<th>Evidence result</th>
+<th>Honest headline</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MARGINE V5</strong></td>
+<td>V4 direction &quot;strange&quot;, website must be visually confident, restrained, professionally art-directed; remove decorative labels</td>
+<td>Three hero explorations → <strong>Paper Gallery</strong>: V3&#39;s luminous renders lead; V4&#39;s maquette becomes one dark &quot;water table&quot; with four words; 128 → 38 text elements, 845 → 182 words, 0 mono/chips/coordinates</td>
+<td>Blind critics: V5 <strong>84.73</strong> aggregate — #1 by 0.26 over V3 (84.47); split 1–1 on first place (C1 V5 89.1, C2 V5 80.4 behind V3 82.6). Simplicity 94 / 95 (highest). QA clean.</td>
+<td>Restraint and craft confirmed; originality of the &quot;quiet gallery&quot; still contested — owner decides.</td>
+</tr>
+<tr>
+<td><strong>CALA LUME V5</strong></td>
+<td>V3 was loved; V4 improved sunset/light/life but regressed fountain, paving, props, richness; recover V3 while keeping V4&#39;s gains; <strong>highest priority</strong></td>
+<td>V3 world restored as the base; V4&#39;s time-of-day atmosphere, Assunta &amp; Tomaso, Milo tuning ported in; animated fountain water; HUD cut to 11 elements; hero staging fixed after round 1</td>
+<td>Blind critics: <strong>unanimous #1 in all four sessions</strong> (79.6, 81.7, 81.2, 78.7; aggregate <strong>80.28</strong> vs V3 73.64, V2 65.37, V4 61.77). Performance back to <strong>60.1 fps</strong> (V4 36.1) at 1.14 M scene tris (V4 1.99 M).</td>
+<td>The strongest result of the run: recovered and improved, unanimously preferred blind.</td>
+</tr>
+<tr>
+<td><strong>AUBE V5</strong></td>
+<td>V3/V4 &quot;decent&quot; but suffer from miniature typography; build typography-free first; ≤ 3 text moments; film ≈ 15–25 s; no music</td>
+<td>19.5 s film <em>La nuit gardée</em>: typography-free master (0 text) + branded master with exactly 3 moments; three new 5–8 s prototypes; −16.6 LUFS non-musical sound; dial/S2/S4 craft revision after round 1</td>
+<td>Blind critics: <strong>V5 last in all four sessions</strong> (46.5, 48.5 pre-fix; 54.5, 45.8 post-fix) vs V2 84.2, V3 70.7, V4 67.0. V5 wins <strong>simplicity</strong> in every session (74/68/78/82) and loses still-frame craftsmanship, originality and story.</td>
+<td>Restraint achieved and text problem solved; still-frame craft and lived-in warmth not yet at V2&#39;s level. Motion/sound await the owner&#39;s viewing.</td>
+</tr>
+</tbody></table>
+<p>Scores are fresh, read-only <strong>same-model</strong> blind sessions on neutrally labelled, shuffled packs; motion/interaction and technical performance were unassessed for stills (weight coverage 85%). They are not owner acceptance.</p>
+<hr>
+<h2>2. Method and what changed from B04</h2>
+<p>The brief&#39;s operating principle was <strong>less, but significantly better</strong>. The producer&#39;s job was reduced to: audit, art direction, briefs, stage gates, integration, composition review, verification, showcase. Production was genuinely delegated to specialist builder sessions with file ownership and proof obligations.</p>
+<h3>2.1 Pre-production audit (before any V5 work)</h3>
+<ul>
+<li>Enumerated all four previous workspaces (B01 578 MB/368 files, B02 4.0 GB/2,038, B03 6.8 GB/9,417, B04 1.6 GB/999), verified the three live showcases (HTTP 200), hashed 12,822 files as a preservation baseline.</li>
+<li>Built matched evidence montages from original screenshots and films at native aspect ratios (<code>evidence/audit/</code>): MARGINE hero/work/mobile V1–V4; CALA hero/fountain/harbour/life V1–V4; AUBE films V1–V4 sampled at 14/36/58/80 %; V3 richness sheet.</li>
+<li>Wrote <code>audit/COMPARATIVE_AUDIT.md</code> with a preservation matrix per project. Core CALA finding: V4 regressed not because the Forma assets disappeared but because (a) the hero unit changed from the square to a 132 m island, (b) procedural terrain replaced V3&#39;s authored paving, (c) a global material pass flattened per-face variation, (d) new props were code primitives, (e) cost rose to 1.99 M tris / 11 k meshes → 36 fps.</li>
+</ul>
+<h3>2.2 Delegation map (actual sessions)</h3>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Role</th>
+<th>Delivered</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MARGINE-V5</code></td>
+<td>Web art director/builder</td>
+<td>3 explorations + Paper Gallery site + QA/evidence (834 s)</td>
+<td>Producer later fixed mis-mapped Casa Anfora/Corte Salina images and a 44 px tap target</td>
+</tr>
+<tr>
+<td><code>CALA-B1-atmosphere</code></td>
+<td>Builder · atmosphere</td>
+<td><code>atmosphere.js</code>, sky/sea/lights/phase system, time control, evidence</td>
+<td>Wrapper timeout at 1500 s; finished evidence/report in same-session resume</td>
+</tr>
+<tr>
+<td><code>CALA-B2-characters</code></td>
+<td>Builder · characters</td>
+<td><code>residents.js</code> port (Assunta, Tomaso), Milo tuning + 2 clips, schedule, portraits, evidence</td>
+<td>Wrapper timeout at 2100 s; finished in same-session resume</td>
+</tr>
+<tr>
+<td><code>CALA-B3-craft</code></td>
+<td>Builder · craft/subtraction/QA</td>
+<td><code>water.js</code> (4 draw calls), HUD subtraction, 26 final captures, QA, build</td>
+<td>Exit 0; producer later fixed hero staging flagged by critics</td>
+</tr>
+<tr>
+<td><code>AUBE-FILM-v5</code></td>
+<td>Film director/builder</td>
+<td>Typography-free + branded film, 3 prototypes, sound, evidence, notes</td>
+<td>Wrapper timeout at 2000 s while polishing P2; finished renders/evidence/report in same-session resume; producer did post-critique craft revision</td>
+</tr>
+<tr>
+<td><code>MARGINE-C1/C2</code>, <code>CALALUME-C1/C2</code>, <code>AUBE-C1/C2</code></td>
+<td>Fresh blind critics (round 1)</td>
+<td>JSON + MD critiques per candidate</td>
+<td><code>opencode-go/deepseek-v4.1-flash</code>, read-only prompts</td>
+</tr>
+<tr>
+<td><code>CALALUME-C3/C4</code>, <code>AUBE-C3/C4</code></td>
+<td>Fresh blind critics (round 2, after fixes)</td>
+<td>JSON + MD critiques</td>
+<td>New sessions, same prompt/pack shape</td>
+</tr>
+<tr>
+<td>Producer</td>
+<td>Audit, direction, briefs, review, integration</td>
+<td>Audit, MARGINE image fix, AUBE craft revision + AUBE site + viewer simplification, CALA hero staging fix, QA, performance, showcase, reports</td>
+<td>Also wrote the HTML/CSS for the showcase and AUBE campaign page; never substituted the model</td>
+</tr>
+</tbody></table>
+<p>All child sessions were pinned to <code>opencode-go/deepseek-v4.1-flash</code>; no silent model substitutions. Usage: 12 child sessions, see the usage report (resume turns folded in).</p>
+<h3>2.3 What was deliberately not done</h3>
+<p>No new geography, characters, interiors, sections, libraries or paid assets. Blender was available but not needed (no new 3D assets). The Better Design MCP quota was exhausted at session start, so its guidance was replaced by the brief&#39;s explicit art direction, the benchmark&#39;s counting rules and real-browser inspection; this is recorded as a limitation (no Better Design capture review for MARGINE).</p>
+<hr>
+<h2>3. MARGINE V5 — details</h2>
+<ul>
+<li><strong>Explorations:</strong> A Paper Gallery (selected), B Radically Simplified (kept as discipline), C Evening Gallery (rejected). Captures in <code>evidence/margine/explorations/</code>.</li>
+<li><strong>Structure (8 parts):</strong> header → hero → Casa Anfora (V3 images, corrected mapping) → The water table (V4 maquette, 4 word states + changing sentence) → The same room, four hours (07:10 / 13:00 / 18:40 / 21:15) → Selected work (Corte Salina, Soglia, Stanza) → Studio (Soglia market-hall interior) → Contact. Nothing else.</li>
+<li><strong>Subtraction:</strong> 128 → 38 text elements; 845 → 182 words; 45 → 0 uppercase; 62 → 0 sub-12.5 px; monospace removed; chips, datum, plate numbers, material cards and stamps removed.</li>
+<li><strong>QA:</strong> 0 errors / 0 failed requests / no overflow at 1440, 390, 1920; 15/15 images; 0 broken anchors; tide control keyboard+click; 0 small tap targets; reveals all visible; no external requests.</li>
+<li><strong>Critics:</strong> C1 V5 89.06 (#1; V3 86.35, V4 74.00, V2 68.18) — praises restraint, resolution, coherence; warns identity is &quot;familiar editorial-monograph&quot;. C2 V5 80.41 (#3; V3 82.59, V2 80.71, V4 76.12) — highest simplicity (95), penalises originality (&quot;familiar&quot;) and preservation (&quot;derivative of V3 imagery&quot;). <strong>Aggregate: V5 84.73 vs V3 84.47.</strong></li>
+<li><strong>Limits:</strong> no new architectural imagery was generated; originality is compositional.</li>
+</ul>
+<h2>4. CALA LUME V5 — details</h2>
+<ul>
+<li><strong>Base:</strong> V3 project copied into <code>projects/cala-lume-v5/</code>; 34 Forma V3 GLBs, V3 ground, fountain, harbour, colliders, views, postcards untouched.</li>
+<li><strong>Stage 1 atmosphere:</strong> 7 phases, 15 hourly keys; V3 golden hour reproduced exactly (same sun/hemi/ambient/fill/exposure/bloom/sea/sky values); sunset 20:15 rose-apricot sky with warm rim light; 22:30 stars/moon/night; 9 practical point lights; 0 added triangles/calls.</li>
+<li><strong>Stage 2 characters:</strong> Assunta (1.60 m) and Tomaso (1.85 m), 94 meshes merged per material, 43 k tris; 19-node route graph; six-phase schedule; pole lantern lands on actual lamp glass; 3/4 portrait + one caption line; Milo V3 kept + V4 material tuning + Groom/Stretch one-shots.</li>
+<li><strong>Stage 3 craft:</strong> <code>water.js</code>: 3 atmosphere-driven water surfaces (ripple slope fields, caustics, fresnel, sun/moon sparkle, lantern glints, foam rings), 20 stream ribbons, 276 droplet points, 40 expanding ripples → <strong>+4 draw calls, +4,640 tris, 0 lights</strong>.</li>
+<li><strong>HUD subtraction:</strong> 63 → 11 visible text elements; 211 → 130 DOM words (35 visible at 1440, 30 at 390); 31 → 0 uppercase; 52 → 0 tiny; mono only in <code>?stats=1</code>; stats panel removed from default DOM; footer/signature/eyebrows/duplicate hints removed; fallback simplified and kept.</li>
+<li><strong>Composition fix:</strong> after round 1 the golden-hour stations were moved so both residents and the lit lamp sit inside the V3 hero frame (see projection table in the CALA report); all matched captures retaken.</li>
+<li><strong>Performance:</strong> V5 60.1 fps at hero (1,159,127 rendered tris, 359 calls) and 60.1 fps at overview (1,193,599 / 432); V3 60.1 (269 calls); V4 36.1 (1.99 M scene tris, 11,016 meshes). 60 fps at every sampled hour; 60 fps at 390×844 (177 calls).</li>
+<li><strong>Critics:</strong> round 1 V5 79.59 / 81.65 (#1 both); round 2 (after staging fix, fresh critics) 81.18 / 78.70 (#1 both). Aggregate <strong>80.28</strong> vs V3 73.64, V2 65.37, V4 61.77; all four sessions rank V5 first; lowest spread (3.0).</li>
+<li><strong>Remaining weaknesses (from critics):</strong> busy patterns/little negative space; V3&#39;s bench back still blocks the fountain view&#39;s lower third; chapel door and boat outboards crude; characters slightly stiff/toy-like; moiré on slats. Inherited or next-target, not regressions.</li>
+<li><strong>Deliberately not carried:</strong> island geography, interiors, notebook, dossier drawers, V4 Milo errands/walk mode.</li>
+</ul>
+<h2>5. AUBE V5 — details</h2>
+<ul>
+<li><strong>Film <em>La nuit gardée</em>:</strong> 19.5 s, 468 frames, 1920×1080, 24 fps, H.264 + AAC; 6 shots, 2 designed transitions (amber bloom bridge; defocus-to-light). Typography-free master (0 text) + branded master (exactly 3: <code>MINUIT 01</code> 6.6–8.5 s, <code>L’heure juste.</code> 14.25–16.32 s, <code>AUBE</code> 17.45–19.38 s). Sound −16.6 LUFS, −3.1 dBFS true peak, no music; typography-free audio byte-identical.</li>
+<li><strong>Craft revision after round 1:</strong> 16 chunky dial knurls → 30 fine machined knurls; S2 camera three-quarter + cold sheen 0.55 + brighter cyclorama; S4 camera pulled back, key/rake/fill/exposure lowered (0.20/0.80/0.18/0.80), deeper amber, bloom 0.05; bloom bridge shortened to 8.52–9.26 s amber veil. All five scenes re-rendered; 720p regenerated; evidence + pack rebuilt.</li>
+<li><strong>Prototypes:</strong> P1 <em>Ronde</em> (7.0 s, no text, pure choreography), P2 <em>Travertin, lumière</em> (7.5 s, no text, sculpture/light transformation), P3 <em>Horizon</em> (7.5 s, one word <code>AUBE</code>, ring rolls, projection resolves to a horizon line).</li>
+<li><strong>Campaign page:</strong> dark editorial page (French), branded film, typography-free film section, simplified MINUIT 01 viewer (eyebrow/micro-hint/spec strip removed), prototypes, sound waveform + WAV; 0 errors, no overflow, film plays, viewer canvas mounts, <code>AUBOE</code> 0.</li>
+<li><strong>Critics:</strong> round 1 V5 46.47 / 48.47 (last); round 2 (post-fix, fresh) 54.50 / 45.76 (last). Aggregate V5 48.80 vs V2 84.20, V3 70.67, V4 66.98. Criteria means: craft 46, direction 43, preservation 40, <strong>simplicity 76 (highest)</strong>. Critics still read the base as matte clay/plastic, the ring close-up as muddy and the lit lens as a bright blob; they miss V2&#39;s room and story. No further re-scoring was done.</li>
+<li><strong>Limits:</strong> no human has watched the film with sound; stills cannot assess pacing, motion or audio; S2 remains intentionally dark and weak at phone size; travertine texture is subtle at macro.</li>
+</ul>
+<hr>
+<h2>6. Final answers (observed evidence vs hypothesis)</h2>
+<p><strong>1. Which previous assets were superior, and why?</strong>
+<em>Observed:</em> V3&#39;s environment assets — the 34 Forma V3 GLBs (fountain, café, loggia, chapel, campanile, houses, market, boats, lighthouse, pier, props), V3&#39;s majolica + sampietrini ground, V3&#39;s foliage and batching rules — superior to V4&#39;s procedural replacements because they carry more modelled detail and per-face material variation at close range. V3&#39;s architectural renders (8 + 4 hours) remain the strongest MARGINE imagery; V4&#39;s 1:50 maquette renders and tide concept are the strongest original interactive idea. V4&#39;s sky/time-of-day colour scripts, residents and Milo tuning are superior to anything in V3 (V3 had no day cycle and no humans). V2&#39;s AUBE film still holds the blind critics&#39; top rank for still-frame craftsmanship and lived-in warmth; V4&#39;s canonical lamp factory, amber/ink palette and lockup are the best product foundation.</p>
+<p><strong>2. What caused the V3-to-V4 regressions?</strong> <em>Observed from source + matched captures:</em> the hero unit changed from the square to a 132 m island; procedural terrain replaced authored paving; a global re-material pass flattened V3&#39;s per-face variation; new props were authored as code primitives beside Forma assets; scope grew to ~1.99 M triangles / 11,016 meshes, dropping the same measurement from 60.1 to 36.1 fps. V4&#39;s official camera set never showed the square at ground level, so the regression went unnoticed in its own evidence.</p>
+<p><strong>3. Which regressions were successfully corrected?</strong> <em>Observed:</em> fountain (V3 model + new water arcs/surfaces/ripples; visibly richer than V3 in identical-camera before/after), paving/ground (V3 restored 1:1), props/vegetation/architecture (V3 assets untouched), harbour (V3 restored under a time-of-day sky), fallback (kept and verified), performance (36.1 → 60.1 fps, 1.99 M → 1.14 M scene tris, 11,016 meshes → batched V3 world). V4&#39;s genuine improvements preserved: sunset, day–night, residents, Milo tuning, environmental movement. <em>Blind confirmation:</em> V5 ranked first by all four CALA critics; V4 last.</p>
+<p><strong>4. What unnecessary elements were removed?</strong> <em>Observed:</em> MARGINE 90 text elements (chips, tide datum, numeric stops, scale/material stamps, eyebrows, mono labels, plate numbers, material cards); CALA HUD microtext (eyebrow, coordinate/engine signatures, stats panel prose, duplicate hint, uppercase labels, mono in default UI, loader poem, fallback kicker, postcard micro-credits) — 31 → 0 uppercase, 52 → 0 tiny; AUBE ~20+ on-screen text items → 3 branded / 0 typography-free (all corner labels, captions, stamps, temperature rails, editorial page copy, lockup lines, printed word prop), plus the viewer&#39;s eyebrow/micro-hint/spec strip. Full inventory in the subtraction report.</p>
+<p><strong>5. Did visual simplicity improve creative quality?</strong> <em>Observed:</em> simplicity scores rose to the highest in every pack — MARGINE 94/95 (V3 71, V4 48), CALA 74 vs V4 28 and V3 56, AUBE 76 vs V4 54 / V3 61 / V2 66. CALA&#39;s overall first-place sweep and MARGINE&#39;s aggregate first place coincide with the stripped HUD. <em>Hypothesis:</em> simplicity was necessary but not sufficient — AUBE&#39;s simplicity win did not translate into overall preference because still-frame craftsmanship and story lagged, and MARGINE&#39;s second critic read the quiet gallery as familiar.</p>
+<p><strong>6. Did specialist delegation improve craftsmanship?</strong> <em>Observed:</em> yes for CALA and AUBE&#39;s film where stages had file ownership, a report and QA: atmosphere added zero triangles/calls and held 60 fps at all hours; the residents stage produced a working port and capture set in one pass (after resume); the craft stage delivered the water system in 4 draw calls and a clean subtraction; AUBE&#39;s film director delivered both cuts, three prototypes and sound. The producer caught what stages missed (MARGINE image mapping, CALA hero crowding, AUBE exposure) — so delegation improved throughput and depth, while producer review remained essential. Wrapper time-boxes forced three same-session resumes (same model) to finish reports; that overhead is a workflow, not a quality, issue.</p>
+<p><strong>7. Did CALA LUME improve without expanding its scope?</strong> <em>Observed:</em> yes. Same square/quay/cove as V3; no new geography, interiors or characters beyond V4&#39;s two residents; scene triangles 1.1426 M (V3 ~1.09 M, V4 1.99 M), 359 draw calls at hero, 60.1 fps; blind critics V5 80.28 unanimous #1 vs V3 73.64 and V4 61.77; sunset and night now live on the V3 world. <em>Remaining:</em> busy composition, inherited V3 rough spots (bench foreground in fountain view, boat outboards, chapel door), clay-like faces/hands.</p>
+<p><strong>8. Did AUBE become more compelling with less typography?</strong> <em>Observed — split answer.</em> On the brief&#39;s own terms (restraint, zero-to-three text, typography-free storytelling): yes — 0 text in the master, exactly 3 functional moments in the branded cut, highest simplicity scores in every session, a coherent 19.5 s picture that reads without captions in frame inspection. On blind still-frame preference: no — V5 finished last in all four sessions (46.5, 48.5, 54.5, 45.8) against V2 (84.2), and the craft revision only moved it ~5 points. Motion, pacing and sound were not assessed by critics and no human has watched it; the owner&#39;s viewing is the decisive test. <em>Hypothesis:</em> the film may play better than its sampled stills (many sampled frames fall in dark or transitional passages), but the base reading as plastic/clay and the absence of a lived-in room are real weaknesses in stills.</p>
+<p><strong>9. What limitations appear inherent to the model?</strong> <em>Hypothesis grounded in four benchmarks:</em> (a) code-built organic/character materials (faces, hands, glass, stone at macro) read stylised/clay-like to critics; (b) under &quot;restraint&quot; the model defaults to the familiar editorial-monograph grammar (MARGINE&#39;s originality score stayed 73–84); (c) without an explicit rule and counting pass, the model fills space with micro-labels (every V2–V4 artefact did); (d) still-frame critics systematically favour bright, warm, text-rich frames, so dark slow films sample badly; (e) same-model critics vary across packs (MARGINE 8.7 spread; AUBE 8.7) — single scores are unreliable.</p>
+<p><strong>10. Which capabilities should be adopted into wider production workflows?</strong> <em>Observed as effective here:</em> (1) baseline SHA-256 preservation manifests + re-verification; (2) matched native-aspect evidence built from original files before any redesign; (3) text/element inventory gates (DOM leaf text, uppercase, sub-12.5 px, per-frame film text) before/after; (4) neutral seeded blind packs with native-aspect letterboxing and read-only critic sessions, reporting both rounds and spreads, never re-sampling to fish; (5) stage-owned specialist builders with file boundaries + a written report/captures/QA handoff, plus producer review gates; (6) measured performance/media gates (fps, tris, calls, LUFS, ffprobe, byte-parity) run on built output under equal conditions; (7) &quot;ship first, polish last&quot; session instructions and explicit resume on timeout; (8) paired before/after proofs for every craft change (fountain, dial, staging).</p>
+<hr>
+<h2>7. Deliverables &amp; where things are</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Publication repo (showcase + 3 V5 builds + reports)</td>
+<td><code>repo/</code> → GitHub <code>benchmark-05-the-art-of-restraint</code></td>
+</tr>
+<tr>
+<td>MARGINE V5 source</td>
+<td><code>projects/margine-v5/</code> (static HTML/CSS/JS/assets), <code>evidence/margine/</code></td>
+</tr>
+<tr>
+<td>CALA LUME V5 source</td>
+<td><code>projects/cala-lume-v5/</code> (Vite; <code>src/{main,world,atmosphere,residents,water,materials,foliage,milo,palette}.js</code>, 34 GLBs in <code>assets/glb</code>), <code>evidence/cala/</code></td>
+</tr>
+<tr>
+<td>AUBE V5 source</td>
+<td><code>projects/aube-v5/</code> (<code>src/{lamp,main,viewer}.js</code>, player/viewer/campaign pages, <code>out/</code> masters + 720p + audio), <code>evidence/aube/</code></td>
+</tr>
+<tr>
+<td>Audit &amp; preservation matrix</td>
+<td><code>audit/COMPARATIVE_AUDIT.md</code>, <code>evidence/audit/</code></td>
+</tr>
+<tr>
+<td>Blind packs, mappings, results</td>
+<td><code>evidence/critics/</code>, <code>docs/reports/critics.md</code></td>
+</tr>
+<tr>
+<td>Builder reports</td>
+<td><code>docs/reports/{margine-builder,cala-atmos-builder,cala-characters-builder,cala-craft-builder,aube-film-builder}.md</code></td>
+</tr>
+<tr>
+<td>Project reports</td>
+<td><code>docs/reports/{margine,cala,aube,subtraction,performance,qa,findings,usage,preservation}.md</code></td>
+</tr>
+<tr>
+<td>Usage ledger</td>
+<td><code>logs/agents/*.jsonl</code>, <code>logs/usage/agent-usage.json</code>, <code>docs/reports/usage.md</code></td>
+</tr>
+<tr>
+<td>Preservation</td>
+<td><code>preservation/</code> (baselines, hashes, verification)</td>
+</tr>
+<tr>
+<td>Rebuild / QA scripts</td>
+<td><code>scripts/</code> (<code>build_all.mjs</code>, <code>build_docs.mjs</code>, <code>prepare_showcase_assets.py</code>, <code>blind_packs_v5.py</code>, <code>compile_critics.py</code>, <code>perf_measure.mjs</code>, <code>qa_*.mjs</code>, <code>shot.mjs</code>, <code>build_audit_sheets.py</code>, <code>aube/…</code>)</td>
+</tr>
+</tbody></table>
+<p><strong>Reproduce:</strong> <code>node scripts/build_all.mjs all</code> → <code>python3 scripts/build_docs.mjs</code> … (full commands in <code>README.md</code>). <strong>Fictional projects; owner acceptance remains the final gate.</strong></p>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

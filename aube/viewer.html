@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AUBE — MINUIT 01 · interactive model</title>
+  <style>@font-face{font-family:Bodoni Moda;src:url(./fonts/bodoni-moda-latin-400-normal.woff2)format("woff2");font-weight:400;font-style:normal}@font-face{font-family:Bodoni Moda;src:url(./fonts/bodoni-moda-latin-500-normal.woff2)format("woff2");font-weight:500;font-style:normal}@font-face{font-family:Bodoni Moda;src:url(./fonts/bodoni-moda-latin-400-italic.woff2)format("woff2");font-weight:400;font-style:italic}@font-face{font-family:Manrope;src:url(./fonts/manrope-latin-400-normal.woff2)format("woff2");font-weight:400}@font-face{font-family:Manrope;src:url(./fonts/manrope-latin-500-normal.woff2)format("woff2");font-weight:500}@font-face{font-family:DM Mono;src:url(./fonts/dm-mono-latin-400-normal.woff2)format("woff2");font-weight:400}*{box-sizing:border-box}html,body{color:#f2e8d7;background:#07090d;height:100%;margin:0;font-family:Manrope,sans-serif;overflow:hidden}canvas{touch-action:none;cursor:grab;width:100%;height:100%;display:block;position:absolute;inset:0}canvas:active{cursor:grabbing}.hud{pointer-events:none;flex-direction:column;justify-content:space-between;padding:22px 24px;display:flex;position:absolute;inset:0}.top{justify-content:space-between;align-items:flex-start;display:flex}h1{letter-spacing:-.01em;margin:0;font:400 32px Bodoni Moda,serif}h1 em{color:#e0aa5c}.hint{color:#f2e8d78c;text-align:right;margin:0;font:400 13px/1.6 Manrope,sans-serif}.bottom{pointer-events:none;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;display:flex}.panel{pointer-events:auto;-webkit-backdrop-filter:blur(14px);background:#0a0e14b8;border:1px solid #e0aa5c42;border-radius:3px 16px;flex-wrap:wrap;align-items:center;gap:14px;padding:13px 16px;display:flex}.power{color:#f2e8d7;cursor:pointer;background:0 0;border:1px solid #f2e8d757;border-radius:99px;align-items:center;gap:8px;padding:8px 14px;font:600 11.5px Manrope,sans-serif;transition:background .25s,color .25s,border-color .25s;display:inline-flex}.power[aria-pressed=true]{color:#16110b;background:#e0aa5c;border-color:#e0aa5c}.power i{background:currentColor;border-radius:50%;width:7px;height:7px;display:block}.kels{background:#f2e8d70f;border-radius:99px;gap:4px;padding:3px;display:flex}.kels button{color:#f2e8d79e;cursor:pointer;background:0 0;border:0;border-radius:99px;padding:8px 12px;font:500 12px Manrope,sans-serif;transition:background .25s,color .25s}.kels button[aria-pressed=true]{color:#f0c582;background:#e0aa5c33}@media (max-width:640px){.hud{padding:14px}.hint{display:none}h1{font-size:26px}.panel{gap:8px;padding:10px 12px}}</style>
+  <script type="module" crossorigin src="./assets/viewer-DwiIKotV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/lamp-CfLnGLVf.js">
+</head>
+<body>
+  <canvas id="viewer" aria-label="Interactive 3D model of the MINUIT 01 lamp by AUBE. Drag to rotate."></canvas>
+  <div class="hud">
+    <div class="top">
+      <div><h1>MINUIT 01</h1></div>
+      <p class="hint">Faites tourner la lampe.</p>
+    </div>
+    <div class="bottom">
+      <div class="panel">
+        <button class="power" id="btnPower" type="button" aria-pressed="true"><i></i>Allumée</button>
+        <div class="kels" role="group" aria-label="Colour temperature">
+          <button type="button" data-k="0" aria-pressed="true">2700 K</button>
+          <button type="button" data-k="0.5" aria-pressed="false">2300 K</button>
+          <button type="button" data-k="1" aria-pressed="false">2100 K</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

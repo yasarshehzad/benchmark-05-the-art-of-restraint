@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preservation verification — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. Preservation verification."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>Preservation verification</h1>
+<p><strong>Principle.</strong> Every previous benchmark and published repository stays byte-for-byte unchanged. Benchmark 05 lives in its own workspace and its own new repository.</p>
+<h2>Workspace location</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Path / value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Benchmark 05 workspace</td>
+<td><code>/Volumes/Micron Crucial X8 SSD Media/B05-2026-12-17-the-art-of-restraint</code></td>
+</tr>
+<tr>
+<td>Storage note</td>
+<td>B02 and B03 live on the Micron Crucial X8 SSD; B04 was written to SANDISK512 (its own substitution note). For B05 the Micron Crucial X8 SSD was chosen as the available external SSD with the most free space (≈549 GiB free of 931 GiB at start; SANDISK512 had ≈295 GiB free). All V5 artefacts, evidence and the publication repo live on that SSD; the session scratch folder holds only a symlink (<code>b05</code>).</td>
+</tr>
+<tr>
+<td>Published showcase</td>
+<td><a href="https://yasarshehzad.github.io/benchmark-05-the-art-of-restraint/">https://yasarshehzad.github.io/benchmark-05-the-art-of-restraint/</a> (new isolated repository; NOT a modification of any earlier repo)</td>
+</tr>
+<tr>
+<td>Published previous showcases verified before work</td>
+<td>V2, V3, V4 URLs returned HTTP 200 on 17 Dec 2026 03:03 UTC</td>
+</tr>
+</tbody></table>
+<h2>Baseline and re-verification</h2>
+<p>Before any V5 work began, every file in the four previous workspaces (excluding <code>node_modules</code> and <code>.git</code>) was hashed with SHA-256 into <code>preservation/b01-sha256.txt</code> … <code>b04-sha256.txt</code>. After all V5 production, rendering, QA and publishing, <code>preservation/verify_previous.sh</code> re-hashed the same trees and diffed them against the baseline.</p>
+<table>
+<thead>
+<tr>
+<th>Workspace</th>
+<th align="right">Files hashed</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B01 <code>deepseek-1214-creative-studio-01</code></td>
+<td align="right">368</td>
+<td>UNCHANGED</td>
+</tr>
+<tr>
+<td>B02 <code>deepseek-1214-creative-studio-02</code></td>
+<td align="right">2,038</td>
+<td>UNCHANGED</td>
+</tr>
+<tr>
+<td>B03 <code>deepseek-1214-creative-studio-03</code></td>
+<td align="right">9,417</td>
+<td>UNCHANGED</td>
+</tr>
+<tr>
+<td>B04 <code>B04-2026-12-16-benchmark-04</code></td>
+<td align="right">999</td>
+<td>UNCHANGED</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>12,822 files</strong></td>
+<td><strong>ALL_UNCHANGED=1</strong></td>
+</tr>
+</tbody></table>
+<p>Previous Git repositories (not covered by the file hash because <code>.git</code> is excluded) were checked by HEAD and working-tree status:</p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>HEAD</th>
+<th align="right">Dirty files</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>deepseek-1214-creative-studio-02/publish-v2</code></td>
+<td><code>4892401</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>deepseek-1214-creative-studio-03/publish-v3</code></td>
+<td><code>3c5af0c</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>B04-2026-12-16-benchmark-04/repo</code></td>
+<td><code>4105b4b</code></td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>Raw logs: <code>preservation/availability.txt</code>, <code>preservation/hash.log</code>, <code>preservation/verification.txt</code>, <code>preservation/verify-after/</code>.</p>
+<h2>What B05 wrote where</h2>
+<ul>
+<li><code>projects/{margine-v5,cala-lume-v5,aube-v5}/</code> — all new source; V3/V4 sources were read-only references (CALA V5 began as a copy of the V3 project, not an edit of it).</li>
+<li><code>evidence/</code> — new captures, blind packs, perf JSON, audit sheets.</li>
+<li><code>audit/</code> — pre-production comparative audit.</li>
+<li><code>repo/</code> — new publication repository.</li>
+<li>No V5 script writes outside the B05 workspace except approved temp frame directories (<code>/private/var/folders/.../T/opencode/...</code>) and screenshots in <code>evidence/</code>.</li>
+</ul>
+<h2>Publication hygiene audit</h2>
+<p><code>repo/</code> was scanned before publishing for: bearer tokens, API keys (<code>sk-</code>, <code>gho_</code>, <code>bd_live</code>), <code>Authorization</code> headers, session IDs, absolute <code>/Users/</code> or <code>/Volumes/</code> paths, the producer&#39;s home directory, agent logs and prompts. Findings: <strong>0</strong> — see the &quot;Publication hygiene&quot; section in the production report. The showcase includes rendered reports, films, stills, builds and comparison evidence only; raw agent JSONL logs and prompts remain in the private workspace.</p>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

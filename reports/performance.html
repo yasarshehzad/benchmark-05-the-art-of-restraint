@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. Performance."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>Performance — measured under equal conditions</h1>
+<p><strong>Method.</strong> Headless system Chrome (Playwright-core 1.66, <code>--use-angle=metal</code>, 1440×900, DPR 1), same M4 Pro 24 GB machine, same procedure for every build: load → wait ready → settle 2.5 s → sample <code>requestAnimationFrame</code> deltas for 6 s → report mean fps, p95 frame time, rendered triangles and draw calls from the runtime&#39;s own stats. Raw JSON in <code>evidence/cala/perf/</code>. No other heavy process was rendering while these samples ran.</p>
+<h2>CALA LUME — V3 vs V4 vs V5</h2>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>View</th>
+<th align="right">FPS</th>
+<th align="right">Avg frame</th>
+<th align="right">p95 frame</th>
+<th align="right">Rendering triangles</th>
+<th align="right">Draw calls</th>
+<th>Meshes / geometries</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V3 original (<code>project-b-cala-lume-v3</code>, <code>dist/app.js</code>)</td>
+<td>hero, 19:10</td>
+<td align="right"><strong>60.1</strong></td>
+<td align="right">16.65 ms</td>
+<td align="right">16.70 ms</td>
+<td align="right">1,113,249</td>
+<td align="right">269</td>
+<td>368 meshes, 1.09 M scene tris</td>
+</tr>
+<tr>
+<td>V4 original (<code>repo/cala-lume</code>, built)</td>
+<td>default island hero, 19:10</td>
+<td align="right"><strong>36.1</strong></td>
+<td align="right">27.67 ms</td>
+<td align="right">33.40 ms</td>
+<td align="right">— (1 triangle after buffer reset; scene)</td>
+<td align="right">—</td>
+<td><strong>1,986,768 scene tris · 11,016 meshes · 2,040 geometries</strong></td>
+</tr>
+<tr>
+<td><strong>V5 built</strong> (<code>repo/cala-lume</code>)</td>
+<td>hero, 19:10</td>
+<td align="right"><strong>60.1</strong></td>
+<td align="right">16.65 ms</td>
+<td align="right">16.80 ms</td>
+<td align="right"><strong>1,159,127</strong></td>
+<td align="right"><strong>359</strong></td>
+<td>1.1426 M scene tris; 34 Forma assets batched</td>
+</tr>
+<tr>
+<td><strong>V5 built</strong> (<code>repo/cala-lume</code>)</td>
+<td>overview, 19:10</td>
+<td align="right"><strong>60.1</strong></td>
+<td align="right">16.65 ms</td>
+<td align="right">16.80 ms</td>
+<td align="right">1,193,599</td>
+<td align="right">432</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>Reading.</strong> V4&#39;s whole-island system cost frame rate: 36.1 fps vs V3&#39;s 60.1 fps on the same machine and viewport — a 40% drop, with 1.99 M scene triangles and 11,016 meshes. V5 rebuilds on V3&#39;s batched square (1.14 M scene triangles after adding 34 k triangles of residents and 4.7 k of fountain water) and returns to <strong>60.1 fps</strong> at both hero and overview, with <strong>+90 draw calls</strong> over V3 at hero (269 → 359: +86 residents incl. merged bodies and props, +4 water) and <strong>+163</strong> at overview. The +4 water draw calls and +4,640 water triangles are the only cost of the fountain craft.</p>
+<p>V5&#39;s per-hour stats from the builder&#39;s QA (<code>evidence/cala/final/qa-v5.json</code>): 60 fps median at every sampled hour (6.3, 9.5, 13.0, 16.5, 19.17, 20.25, 20.75, 22.5) on the 1440×900 desktop viewport; 60 fps at 390×844 (177 calls, 1.09 M rendered tris); 0 console errors.</p>
+<p><strong>Honest caveats.</strong> Headless Chrome on an M4 Pro is not a phone. The desktop composer (bloom + grade) is disabled for coarse pointers by design; the mobile profile was verified for layout, interaction and fps at 390×844 in headless coarse-pointer emulation, not on a physical handset. Auto-play continuously refreshes the shadow map as the hour advances; isolated-hour sampling is the 60 fps figure reported here. Draw calls exceed V3&#39;s because V4&#39;s living systems (two articulated residents, Milo&#39;s extra clips, water) were preserved; geometry duplication was reduced by merging resident bodies per material (94 meshes total for both residents, 86 visible).</p>
+<h2>MARGINE V5</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page weight (initial HTML+CSS+JS, fonts excluded)</td>
+<td>~40 KB hand-written source; 15 images (JPEG, 3.2 MB total)</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>15 / 15 loaded, explicit width/height, lazy below fold</td>
+</tr>
+<tr>
+<td>Desktop full page</td>
+<td>1440×8053 px (hero 900) — 8 sections</td>
+</tr>
+<tr>
+<td>Mobile full page</td>
+<td>390×5263 px</td>
+</tr>
+<tr>
+<td>Console / page errors / failed requests</td>
+<td>0 / 0 / 0 at 1440, 390, 1920</td>
+</tr>
+<tr>
+<td>Horizontal overflow</td>
+<td>none at 1440, 390, 1920</td>
+</tr>
+<tr>
+<td>Text elements / words (DOM leaf inventory)</td>
+<td>38 / 182 (V4: 128 / 845)</td>
+</tr>
+<tr>
+<td><code>text-transform: uppercase</code> elements / sub-12.5 px text / monospace</td>
+<td>0 / 0 / 0</td>
+</tr>
+<tr>
+<td>External requests</td>
+<td>0 (fonts and images local; no analytics, no CDN)</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>CSS/IntersectionObserver reveals only; 0 JS animation libraries; honours <code>prefers-reduced-motion</code></td>
+</tr>
+</tbody></table>
+<h2>AUBE V5</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Final film capture time (468 frames, 1920×1080 JPEG q0.95 via <code>canvas.toDataURL</code>)</td>
+<td>12.2 s (typography-free) / 18.7 s (branded)</td>
+</tr>
+<tr>
+<td>Prototype capture</td>
+<td>5.5 s (P1, 168 f), 14.9 s (P2, 180 f), 4.7 s (P3, 180 f)</td>
+</tr>
+<tr>
+<td>1080p master sizes</td>
+<td>92.1 MB (branded), 92.6 MB (typography-free) — under the 100 MB host file limit</td>
+</tr>
+<tr>
+<td>720p web siblings</td>
+<td>2.55 MB / 2.54 MB (H.264 High, CRF 23, AAC 128 kbps, faststart)</td>
+</tr>
+<tr>
+<td>Audio loudness / true peak</td>
+<td>−16.6 LUFS integrated · −3.1 dBFS true peak · LRA 10.1 (free = branded, byte-identical WAVs)</td>
+</tr>
+<tr>
+<td>Prototype loudness / peak</td>
+<td>P1 −16.4 / −4.3 dBFS · P2 −16.5 / −3.1 dBFS · P3 −16.5 / −3.9 dBFS</td>
+</tr>
+<tr>
+<td>Deterministic frames</td>
+<td><code>renderAt(t)</code> — picture is identical between typography-free and branded masters; source frames byte-identical at non-text times</td>
+</tr>
+<tr>
+<td>Site QA</td>
+<td>0 console/page errors, 0 failed requests, 1440 / 390 no overflow, film plays (19.5 s, 1280×720 web), interactive viewer canvas mounts, spelling <code>AUBOE</code> occurrences: 0</td>
+</tr>
+</tbody></table>
+<h2>What was not measured</h2>
+<ul>
+<li>Real phone / integrated-GPU frame rates for CALA V5 (headless desktop + emulated coarse pointer only).</li>
+<li>Long auto-play thermal behaviour on CALA V5.</li>
+<li>Human perceptual quality of AUBE motion and sound (no human listener/viewer; critics assessed stills only).</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

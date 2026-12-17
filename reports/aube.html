@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AUBE V5 — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. AUBE V5."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>AUBE V5 — The power of simplicity</h1>
+<p><strong>Live:</strong> <code>aube/index.html</code> (film, typography-free master, MINUIT 01 viewer, three prototypes, sound) · <strong>Source:</strong> <code>projects/aube-v5/</code> · <strong>Builder:</strong> <code>AUBE-FILM-v5</code> agent + producer craft revision + producer campaign page · <strong>Critics:</strong> <code>AUBE-C1</code>, <code>AUBE-C2</code> (round 1), <code>AUBE-C3</code>, <code>AUBE-C4</code> (round 2)</p>
+<h2>1. The film — <em>La nuit gardée</em>, 19.5 s</h2>
+<p>One canonical product: <code>createMinuit()</code> from <code>src/lamp.js</code> is instantiated unchanged by both cuts and all three prototypes (no shot re-models the lamp; <code>setLensSeat(1)</code> is held in every frame). Six shots, two designed transitions:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Time</th>
+<th>Shot</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td>0.00–2.70</td>
+<td>Le noir, le travertin</td>
+<td>Fade from black; a low warm rake sweeps across the travertine plinth and lamp base (dial, brass stripe, foot); the ring is held out of frame.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>2.70–5.30</td>
+<td>Le laiton</td>
+<td>Night macro climbing the ring&#39;s left arc in three-quarter view: satin brass by cold sheen, spokes and dark honey lens readable, lamp convincingly off.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>5.30–8.90</td>
+<td>Le réveil</td>
+<td>Filament ember → swell → honey-amber bloom; camera eases back to a hero; glow hold.</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>8.52–9.26</td>
+<td>Bloom bridge</td>
+<td>Amber radial veil (cut at 8.90) lifts off the dial macro.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>8.90–12.80</td>
+<td>Le réglage</td>
+<td>Knurled brass dial macro: two detents (clicks 10.56 / 11.76 s) turn the dial 0.45 rad each and deepen the light 2700 → 2300 → 2100 K; slow push-in.</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>12.16–13.62</td>
+<td>Defocus-to-light</td>
+<td>Dial macro racks soft into warm bokeh and resolves into the wide night.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>12.80–16.40</td>
+<td>La nuit gardée</td>
+<td>Wide silhouette: MINUIT 01 on the travertine plinth at the left third, ink-blue night, long horizon, calm negative space right.</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>16.40–19.50</td>
+<td>Veille</td>
+<td>Closer three-quarter hero; lamp dims 18.25–19.12 s, fades to dark.</td>
+</tr>
+</tbody></table>
+<p><strong>Delivery:</strong> 1920×1080, 24 fps, 468 frames, H.264 High / yuv420p + AAC 48 kHz stereo; 19.5 s. Typography-free master <strong>0 text</strong>; branded master <strong>3 text moments</strong>:</p>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th>Text</th>
+<th>Window</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>MINUIT 01</code></td>
+<td>6.60 → 8.50 s</td>
+<td>product name as the lamp wakes</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>L’heure juste.</code></td>
+<td>14.25 → 16.32 s</td>
+<td>campaign line in the wide night&#39;s negative space</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>AUBE</code></td>
+<td>17.45 → 19.38 s</td>
+<td>brand, held ~2 s beside the lit lamp</td>
+</tr>
+</tbody></table>
+<p>No other on-screen strings exist (no &quot;Atelier de lumière&quot;, no material lists, no temperature numbers, no corner marks, no timestamps). <code>AUBE</code> spelling verified; <code>AUBOE</code> occurrences 0.</p>
+<p><strong>Sound (no music):</strong> pure Node DSP, 48 kHz stereo: room air, raking-light swell, cold sheen band, rising wake swell, 50 Hz hum bed, two wooden/brass detent clicks and thuds, soft rising air, dim tone, fade. −16.6 LUFS integrated, −3.1 dBFS true peak, LRA 10.1; typography-free audio byte-identical to branded. Prototypes −16.4 / −16.5 / −16.5 LUFS.</p>
+<h2>2. Typography-free first</h2>
+<p>The film was built and rendered wordless (<code>aube-v5-typography-free.mp4</code>) and reviewed frame by frame before any text was added. Verdict: the chain — dark stone → brass in the dark → the instrument wakes → two detents deepen the light → the night is kept → dim — reads without captions. The branded cut adds only commercial anchors; its picture is the same timeline with a single conditional text layer (source frames byte-identical at non-text times).</p>
+<h2>3. Three motion prototypes (5–8 s, 1080p24, same factory)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Length</th>
+<th align="right">Text</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td><code>aube-v5-proto-1-choreography.mp4</code> — <em>Ronde</em></td>
+<td>7.0 s</td>
+<td align="right">none</td>
+<td>One unbroken arc move (−64° → +42°) around MINUIT 01; the lamp wakes mid-move and lands on a glowing three-quarter hero.</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><code>aube-v5-proto-2-transformation.mp4</code> — <em>Travertin, lumière</em></td>
+<td>7.5 s</td>
+<td align="right">none</td>
+<td>Low macro/time-lapse on travertine: an orbiting warm key throws real shadows while a projected ring of light crawls across the stone; the lens warms 2100 → 2700 K through two detents.</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><code>aube-v5-proto-3-graphic.mp4</code> — <em>Horizon</em></td>
+<td>7.5 s</td>
+<td align="right">one word <code>AUBE</code></td>
+<td>The canonical brass ring-and-lens head rolls across a blank cream sheet; the amber projection settles into a thin horizon line and <code>AUBE</code> fades in above it.</td>
+</tr>
+</tbody></table>
+<h2>4. Craft revision after blind round 1</h2>
+<p>Round-1 critics (C1 46.5, C2 48.5) ranked V5 last and named real defects: unreadable near-black ring passage, over-exposed dial macro (base reading as pale plastic, dial as a chunky toy gear), flat beige bloom wipe. The producer revised the canonical lamp&#39;s dial from 16 chunky knurls to <strong>30 fine machined knurls</strong>, moved the S2 camera to a three-quarter view with cold sheen (0.55) and a brighter cyclorama, pulled the S4 camera back and lowered key/rake/fill/exposure (0.20 / 0.80 / 0.18 / 0.80) with deeper amber, and shortened/re-shaped the bloom bridge to an amber radial veil (8.52–9.26 s). All five scenes were re-rendered; web 720p versions, stills, contact sheets and the blind pack rebuilt. Before/after frames: <code>evidence/aube/v5/producer-check/final-sheet.jpg</code> vs <code>evidence/aube/v5/contact-branded.jpg</code>.</p>
+<h2>5. Campaign site</h2>
+<p>Dark editorial page (<code>aube/index.html</code>): branded film with poster; &quot;Le film existe sans un mot.&quot; section with the typography-free film; MINUIT 01 interactive viewer (same <code>lamp.js</code> factory; overlay reduced to the title, one hint and the power/temperature controls — eyebrow, micro-hint and spec strip removed); three prototypes; sound section with waveform and WAV download. French copy, Bodoni Moda + Manrope, no DM Mono in the page. QA: 0 console/page errors, 0 overflow at 1440 and 390, film plays (1280×720, 19.5 s), viewer canvas mounts.</p>
+<h2>6. Blind critics and honest limits</h2>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Critic</th>
+<th align="right">V5</th>
+<th align="right">V2</th>
+<th align="right">V3</th>
+<th align="right">V4</th>
+<th>V5 rank</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 (pre-fix film)</td>
+<td>AUBE-C1</td>
+<td align="right">46.47</td>
+<td align="right">85.18</td>
+<td align="right">71.24</td>
+<td align="right">64.00</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1</td>
+<td>AUBE-C2</td>
+<td align="right">48.47</td>
+<td align="right">86.35</td>
+<td align="right">70.88</td>
+<td align="right">72.29</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2 (post-fix film, fresh critics)</td>
+<td>AUBE-C3</td>
+<td align="right">54.50</td>
+<td align="right">82.00</td>
+<td align="right">68.80</td>
+<td align="right">74.90</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AUBE-C4</td>
+<td align="right">45.76</td>
+<td align="right">83.29</td>
+<td align="right">71.76</td>
+<td align="right">56.71</td>
+<td>4</td>
+</tr>
+</tbody></table>
+<p>V5 wins <strong>simplicity/restraint</strong> in every session (74 / 68 / 78 / 82 vs V2&#39;s 62–70, V3&#39;s 57–65, V4&#39;s 48–62) and loses craftsmanship, preservation and originality in still-frame packs. Round-2 critics still read the base as matte clay/plastic, the ring close-up as muddy and the lit lens as a bright blob, and miss the lived-in room of V2. <strong>No further re-scoring was attempted.</strong> Motion, pacing and sound were not assessed by the critics (unassessed, <code>null</code>); no human has yet watched the finished film with sound. Owner viewing is the decisive test. The film&#39;s remaining real weaknesses: travertine texture is subtle at macro distance, the base still reads smooth in stills, S2 remains a deliberately low-key passage, and the abstract plinth has less narrative warmth than V2&#39;s room.</p>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

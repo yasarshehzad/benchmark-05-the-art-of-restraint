@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AUBE — La nuit gardée · MINUIT 01</title>
+  <meta name="description" content="AUBE, atelier de lumière. MINUIT 01 : un instrument de lumière en verre soufflé, laiton satiné et travertin. Un film en deux versions — sans un mot, puis signé de trois mots.">
+  <meta name="theme-color" content="#070b11">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b11'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e0aa5c' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23f2c989'/%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" crossorigin href="./assets/main-Jznqdmaq.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#film" aria-label="AUBE">AUBE</a>
+    <nav aria-label="Sections">
+      <a href="#film">Le film</a>
+      <a href="#sans-un-mot">Sans un mot</a>
+      <a href="#lampe">MINUIT 01</a>
+      <a href="#prototypes">Prototypes</a>
+      <a href="#son">Le son</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="film">
+      <div class="wrap">
+        <h1>La nuit <em>gardée.</em></h1>
+        <p class="hero__sub">MINUIT 01, un instrument de lumière.</p>
+        <figure class="player">
+          <video id="player" controls playsinline preload="metadata" poster="img/poster-branded.jpg" width="1920" height="1080">
+            <source src="films/aube-v5-720.mp4" type="video/mp4">
+            Votre navigateur ne peut pas lire cette vidéo. <a href="films/master/aube-v5.mp4">Télécharger le film (1080p, MP4)</a>.
+          </video>
+        </figure>
+        <p class="hero__note">19,5 secondes · sans musique · <a href="films/master/aube-v5.mp4" download>Télécharger le master 1080p</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="sans-un-mot">
+      <div class="wrap">
+        <div class="head">
+          <h2>Le film existe <em>sans un mot.</em></h2>
+          <p>Le verre, le laiton, la lumière et le geste suffisent. La version signée n’ajoute que trois mots : le nom, la ligne, la marque.</p>
+        </div>
+        <figure class="player">
+          <video controls playsinline preload="none" poster="img/poster-free.jpg" width="1920" height="1080">
+            <source src="films/aube-v5-typography-free-720.mp4" type="video/mp4">
+            Votre navigateur ne peut pas lire cette vidéo. <a href="films/master/aube-v5-typography-free.mp4">Télécharger la version sans typographie (1080p, MP4)</a>.
+          </video>
+          <figcaption>Version sans typographie</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="lampe">
+      <div class="wrap">
+        <div class="head">
+          <h2>MINUIT 01</h2>
+          <p>Verre soufflé, laiton satiné, travertin. Deux crans : 2700 K, puis 2100 K.</p>
+        </div>
+        <div class="viewer">
+          <iframe src="viewer.html" title="Modèle 3D interactif de MINUIT 01" loading="lazy"></iframe>
+        </div>
+        <p class="fine">Faites tourner la lampe, réglez la lumière.</p>
+      </div>
+    </section>
+
+    <section class="section" id="prototypes">
+      <div class="wrap">
+        <div class="head">
+          <h2>Trois études.</h2>
+          <p>Trois courts essais autour de la même lampe — mouvement, matière, signe.</p>
+        </div>
+        <div class="protos">
+          <figure>
+            <video controls playsinline preload="none" poster="img/proto1.jpg" width="1280" height="720"><source src="films/aube-v5-proto-1-choreography-720.mp4" type="video/mp4"></video>
+            <figcaption><b>Ronde</b> — chorégraphie, 7 s</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" poster="img/proto2.jpg" width="1280" height="720"><source src="films/aube-v5-proto-2-transformation-720.mp4" type="video/mp4"></video>
+            <figcaption><b>Travertin, lumière</b> — transformation, 7,5 s</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" poster="img/proto3.jpg" width="1280" height="720"><source src="films/aube-v5-proto-3-graphic-720.mp4" type="video/mp4"></video>
+            <figcaption><b>Horizon</b> — graphique et physique, 7,5 s</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="son">
+      <div class="wrap">
+        <div class="head">
+          <h2>Pas de musique. <em>Le son des matières.</em></h2>
+          <p>Un souffle, deux crans, un verre qui se pose. <a href="audio/branded.wav" download>Télécharger la bande son (WAV 48 kHz)</a></p>
+        </div>
+        <figure class="wave">
+          <img src="img/waveform.png" alt="Forme d’onde de la bande sonore de 19,5 secondes : souffles discrets et deux crans." width="1600" height="220" loading="lazy">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span class="foot__brand">AUBE</span>
+      <span>Atelier de lumière, Paris — projet fictif.</span>
+      <a href="../">Benchmark 05 — The Art of Restraint</a>
+    </div>
+  </footer>
+</body>
+</html>

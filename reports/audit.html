@@ -1,0 +1,421 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comparative audit V1–V4 — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. Comparative audit V1–V4."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>Benchmark 05 — Pre-production comparative audit (V1 → V4)</h1>
+<p><strong>Producer:</strong> DeepSeek V4.1 Flash 1214 (<code>opencode-go/deepseek-v4.1-flash</code>) · <strong>Date:</strong> 17 Dec 2026
+<strong>Sources inspected:</strong> original workspaces on the Micron Crucial X8 SSD (Benchmarks 01–03) and SANDISK512 (Benchmark 04); published showcases V2, V3 and V4 verified HTTP 200 on 17 Dec 2026 03:03 UTC; production reports, source files, evidence captures and films.
+<strong>Matched evidence generated for this audit:</strong> <code>evidence/audit/*.jpg</code>, built by <code>scripts/build_audit_sheets.py</code> from original screenshots and film frames at native aspect ratios. Labels are on the sheet only; no image was cropped except by proportional thumbnail fit.</p>
+<p>This audit is based on visual evidence and source inspection, not on previous production reports. Where a V4 close-up capture does not exist (e.g. the V4 fountain from ground level) that absence is itself recorded as evidence: V4&#39;s camera design never shows the square closely.</p>
+<hr>
+<h2>1. CALA LUME — the highest-priority audit</h2>
+<h3>1.1 What the matched evidence shows</h3>
+<table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>Evidence</th>
+<th>Observed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V1</td>
+<td><code>cala-hero-v1-v4.jpg</code>, row 1 left</td>
+<td>Flat pastel block square; basic fountain; placeholder props; blob cat.</td>
+</tr>
+<tr>
+<td>V2</td>
+<td><code>cala-hero-v1-v4.jpg</code>, row 1 right; <code>cala-life</code> col 2</td>
+<td>Same world; Milo rebuilt as a real rigged character (24 k tris, 5 clips) sitting on the quay bench; wind in foliage, laundry. Still block-architecture.</td>
+</tr>
+<tr>
+<td>V3</td>
+<td><code>cala-hero-v1-v4.jpg</code>, row 2 left; <code>cala-fountain</code>, <code>cala-harbour</code>, <code>cala-v3-richness</code></td>
+<td><strong>Craft leap.</strong> 34 authored Forma V3 GLBs (8,409 named parts): arcaded loggia, café with shell awning, chapel and campanile, 7 house variants; tiered fountain with blue rim, candle-like finial, lower basin; majolica-medallion paving surrounded by individually laid sampietrini; every balcony with flower boxes; polygonal olive tree with wind; menu board, bicycle, market stall, parasols, café sets; detailed harbour with 3 gozzi, jetty, bollards, lighthouse, crates; painted sky with cumulus/cirrus; Wall of windows with warm emissive glass; rebuilt Milo V3 (35.7 k tris, 36 joints, 8 clips).</td>
+</tr>
+<tr>
+<td>V4</td>
+<td><code>cala-hero-v1-v4.jpg</code>, row 2 right; <code>cala-life</code> cols 5–8</td>
+<td><strong>New systems, flatter craft.</strong> Whole-island diorama at 132 m; the V3 GLBs are reused but re-materialed into flatter, more uniform colours and viewed from aerial distance. The square becomes a small patch inside a diorama. New: day-night colour scripts (dawn, midday, 20:08 sunset, 22:30 night), living residents (Assunta, Tomaso), Milo V4 state machine, interiors, notebook, audio.</td>
+</tr>
+</tbody></table>
+<h3>1.2 Root-cause analysis of the V3 → V4 regressions (evidence-based)</h3>
+<p>The owner&#39;s list — fountain craftsmanship, floor tiles/paving, environmental details, richness of individual assets — is confirmed. The cause is <strong>not one bug but a unit-of-work change plus three compounding decisions</strong>:</p>
+<ol>
+<li><strong>The hero unit changed from the square to the island.</strong> V4&#39;s default camera and every official capture (<code>01-golden-hero.png</code> … <code>05-night.png</code>) view the village from 60–120 m. At that distance the fountain is a ~40 px object, the majolica medallion is a smear, and flower boxes read as coloured dots. The craft still exists in the GLBs, but V4&#39;s composition hides it. Source proof: <code>scripts/clean_cala.mjs</code> and the V4 evidence folder contain no ground-level square/fountain capture; <code>cala-cam-A…H</code> are all elevated orbit or walk views dominated by terrain and sky.</li>
+<li><strong>Terrain replaced the authored ground.</strong> V3&#39;s ground was a layered <code>buildGroundAndQuay</code> (sampietrini, travertine bands, majolica medallion, quay edge, cobble aprons, puddles). V4 lays a procedural terrain heightfield with a flat colour ramp and paints a small &quot;majolica ring and paving slabs, individually tinted&quot; on the piazza plateau (<code>docs/reports/cala.md</code> §2.1; <code>src/world.js</code> terrain/palette). The close-up paving lost its tile joints, border courses, stone variation and medallion geometry.</li>
+<li><strong>Global material re-tuning flattened materials.</strong> V4 applies one global pass (&quot;metals become satin, plaster/stone become matte&quot;, report §2.2) and its own procedural palette; V3&#39;s per-face vertex variation (<code>StaticBatcher</code> brightness/warmth variation per triangle, AO darkening near ground, sun-bleach above 5.5 m) and texture maps are largely lost at distance. The V4 fountain in <code>01-golden-hero.png</code> reads pale grey/white with a saturated blue ring — the blue majolica accents of V3 no longer carry the composition.</li>
+<li><strong>New geometry was authored as code primitives, not Forma models.</strong> V4&#39;s interiors, harbour extras, trees (cones/spheres/cylinder lollipops), rocks (deformed icosahedra) and cutaway stages (<code>src/props.js</code>, <code>world.js</code>) sit beside Forma V3 assets with visibly lower resolution and detail. This created the &quot;mixed material languages&quot; the V4 critics also flagged.</li>
+<li><strong>Complexity cost performance headroom.</strong> V4 reports ~1.99 M scene triangles across ~11 k meshes; V3&#39;s batched square reported ~1.09 M triangles and 269 draw calls on the V5 Vite baseline re-measurement. V4&#39;s aerial shot needs terrain, 3 foam ribbons, 20 clouds, instanced perimeter rocks — cost that buys breadth, not close-up quality.</li>
+</ol>
+<h3>1.3 What V4 genuinely improved and V5 must preserve</h3>
+<table>
+<thead>
+<tr>
+<th>Improvement</th>
+<th>V4 source</th>
+<th>Verified in evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sunset and atmospheric lighting</td>
+<td><code>world.js</code> <code>hourToTOD()</code> / <code>setTime()</code> colour scripts</td>
+<td><code>02-dusk.png</code> (20:08), <code>05-night.png</code> (22:30): rose-apricot horizon, warm lantern pool, indigo sea, lit windows. Visually stronger than any V3 still, which is fixed at golden hour.</td>
+</tr>
+<tr>
+<td>Day-night transitions</td>
+<td>5.5–23.5 h rail + six-phase sky/water/fog/exposure</td>
+<td><code>01</code>–<code>05</code> captures at five hours; smooth sky stars/moon at night.</td>
+</tr>
+<tr>
+<td>Environmental movement</td>
+<td>wind-modulated trees, cloth, boats, foam, gulls, petals</td>
+<td>source + video; V3 already had wind/bunting/laundry/boats/gulls/butterflies.</td>
+</tr>
+<tr>
+<td>Living-world behaviours</td>
+<td>Assunta + Tomaso with daily routines, props, poses</td>
+<td><code>06-assunta.png</code>, <code>07-tomaso.png</code> — visible, legible silhouettes; stylised clay look is a weakness but presence and routine are real.</td>
+</tr>
+<tr>
+<td>Character functionality</td>
+<td>Milo V4 state machine, errands, pet close-up; walk-with-Milo mode</td>
+<td><code>08-milo-pet.png</code>, <code>11-notebook.png</code>, <code>12-walk-start.png</code>.</td>
+</tr>
+<tr>
+<td>Exploration systems</td>
+<td>orbit/zoom, third-person walk mode, notebook, interiors</td>
+<td>V4 <code>src/main.js</code>, <code>index.html</code>.</td>
+</tr>
+</tbody></table>
+<h3>1.4 V5 decision (producer)</h3>
+<ul>
+<li><strong>Base = V3 world</strong> (<code>projects/cala-lume-v5/</code> is the V3 source with 34 Forma V3 assets, V3 ground, fountain, harbour, fallback). No approximation of V3 assets.</li>
+<li><strong>Port in V4&#39;s genuine improvements</strong> as separate delegated layers: (1) atmosphere/time-of-day with a sunset at least as good as V4&#39;s and V3&#39;s golden hour kept as default; (2) residents Assunta and Tomaso plus (where portable) V4 Milo behaviours on the V3 square; (3) fountain water behaviour and craft polish.</li>
+<li><strong>Subtraction</strong>: remove decorative V3/V4 HUD microtext (eyebrows, coordinates, &quot;Forma-modelled · Three.js&quot;, stats prose, duplicate time, stacked resident cards in the film-free view). Keep only functional controls.</li>
+<li><strong>No island expansion.</strong> The V5 world is the V3 square, quay and cove; no new geography.</li>
+</ul>
+<h3>1.5 CALA LUME preservation matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Strongest version</th>
+<th>Decision for V5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fountain (geometry)</td>
+<td><strong>V3</strong> — tiered Forma model</td>
+<td>Reuse V3 GLB untouched; add water behaviour only</td>
+</tr>
+<tr>
+<td>Paving / floor tiles</td>
+<td><strong>V3</strong> — majolica medallion + sampietrini + quay joints</td>
+<td>Keep V3 ground; no procedural replacement</td>
+</tr>
+<tr>
+<td>Environmental props (café, market, bicycle, crates, lamps)</td>
+<td><strong>V3</strong></td>
+<td>Keep V3 GLBs</td>
+</tr>
+<tr>
+<td>Vegetation / flower boxes / olive tree</td>
+<td><strong>V3</strong></td>
+<td>Keep V3 foliage; wind retained</td>
+</tr>
+<tr>
+<td>Architecture (chapel, loggia, campanile, houses)</td>
+<td><strong>V3</strong> (V4 reuses same GLBs but re-materialed/flattened)</td>
+<td>Keep V3 materials + batching</td>
+</tr>
+<tr>
+<td>Harbour / boats / lighthouse / pier</td>
+<td><strong>V3</strong> (more close-up detail); V4 shoreline foam/sea shader is a nice idea but tied to island terrain</td>
+<td>Keep V3 harbour; sea responds to time of day</td>
+</tr>
+<tr>
+<td>Sunset &amp; sky atmosphere</td>
+<td><strong>V4</strong></td>
+<td>Port colour scripts onto V3 sky/sea/lights</td>
+</tr>
+<tr>
+<td>Day-night transitions</td>
+<td><strong>V4</strong></td>
+<td>Port as time rail (5.5–23.5)</td>
+</tr>
+<tr>
+<td>Living residents</td>
+<td><strong>V4</strong> (only version with humans)</td>
+<td>Port Assunta + Tomaso, adapted to V3 colliders</td>
+</tr>
+<tr>
+<td>Milo</td>
+<td><strong>V3 rig / V4 behaviours</strong></td>
+<td>Keep V3 Milo; port V4 improvements where compatible without regression</td>
+</tr>
+<tr>
+<td>Interiors</td>
+<td>V4 (cutaways)</td>
+<td>Not in V5 scope (would expand geography/UI); record as deliberate omission</td>
+</tr>
+<tr>
+<td>Exploration (walk, tour, postcards, petting)</td>
+<td>V3 + V4 walk mode</td>
+<td>Keep V3 systems; walk/keyboard intact</td>
+</tr>
+<tr>
+<td>WebGL fallback</td>
+<td><strong>V3</strong> (designed static postcard + reason)</td>
+<td>Restore and machine-verify</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>V3 (simpler than V4)</td>
+<td>Strip decorative text, keep calendar/controls</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. MARGINE — audit</h2>
+<h3>2.1 Matched evidence</h3>
+<ul>
+<li><code>evidence/audit/margine-hero-v1-v4.jpg</code>, <code>margine-work-v1-v4.jpg</code>, <code>margine-mobile-v1-v4.jpg</code>, <code>margine-assets-sheet.jpg</code>.</li>
+</ul>
+<h3>2.2 Generation-by-generation reading</h3>
+<table>
+<thead>
+<tr>
+<th>Gen</th>
+<th>Strongest</th>
+<th>Weakest / to remove</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V1</td>
+<td>Clear architectural website structure; works/atlas/tidal/practice sections; tide manifest.</td>
+<td>CG plates look synthetic; mobile menu; heavy old-style browser aesthetic.</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>First real &quot;tidal&quot; identity (teal flood overlay + giant MARGINE). Energy.</td>
+<td>Oversized type used as decoration; plate captions &quot;PL. 01 — CASA ANFORA — FAVIGNANA&quot;, &quot;PUBLIC BATHHOUSE — 2026&quot;, &quot;FIG. 01&quot;, &quot;DRAG THE WATER&quot;. Template-editorial density.</td>
+</tr>
+<tr>
+<td>V3</td>
+<td><strong>Best architecture imagery and overall editorial poise.</strong> Luminous 2100×1400 renders: hero loggia at golden hour, vaulted bath hall, courtyard, round window at dusk, blue door + lemon tree; four-hour sequence (07:10 / 13:00 / 18:40 / 21:15); split paper rail + full-bleed plate; Fraunces display. Owner praise.</td>
+<td>Still too many interface instruments on one page (tidal section playable, dossiers, position, contact); datum chips and eyebrow &quot;Palermo / Lisboa · Est. 2014&quot;; long 753-line HTML; mobile tidal horizontal pan.</td>
+</tr>
+<tr>
+<td>V4</td>
+<td><strong>Best single art-directed artefact:</strong> the 1:50 sectional maquette in real water (4 tide states), plus 4 Cycles field plates; coherent type (Bodoni Moda).</td>
+<td>&quot;Strange&quot; creative direction for the owner: a dark website about a maquette of one project replaces the architecture practice&#39;s portfolio feel. Heavy microtext everywhere: &quot;TAVOLA DELLE MAREE · STUDY NO. 04 · DIGITAL MONOGRAPH&quot;, &quot;TIDE DATUM −0.40 M&quot; chip, &quot;SCALE 1:50 · BASSWOOD, PLASTER, ACRYLIC, WATER · WORKING MODEL, TAVOLA 04&quot;, section labels, work numbers, material labels. Blobby procedural maquette trees; illustrative field plates (V4&#39;s own critics noted).</td>
+</tr>
+</tbody></table>
+<h3>2.3 What V5 should be</h3>
+<p>Combine the <strong>V3 render library and light paper confidence</strong> with <strong>V4&#39;s maquette only as one purposeful tide table inside the Casa Anfora story</strong>, and strip the site to a gallery-quiet practice monograph:</p>
+<ul>
+<li>Light warm paper, Instrument Serif + Instrument Sans, one accent, no monospace, no chips, no numbers, no captions unless they carry meaning.</li>
+<li>Sections: hero → Casa Anfora (V3 images) → the water table (V4 maquette, 4 word states, no numbers) → one room four hours → three selected works → studio → contact.</li>
+<li>Mobile recomposed natively; calm reveals only; no scroll-jacking.</li>
+</ul>
+<h3>2.4 MARGINE preservation matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Strongest version</th>
+<th>Decision for V5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Architectural imagery</td>
+<td><strong>V3</strong> (8 renders + 4 hours)</td>
+<td>Lead imagery</td>
+</tr>
+<tr>
+<td>Tactile maquette + tide concept</td>
+<td><strong>V4</strong></td>
+<td>One dark interactive band (&quot;The water table&quot;); numbers/chips removed</td>
+</tr>
+<tr>
+<td>Tide interaction</td>
+<td>V4 (state switching)</td>
+<td>Keep 4 states with words only, accessible</td>
+</tr>
+<tr>
+<td>Typography</td>
+<td>V3 Fraunces + Instrument; V4 Bodoni</td>
+<td>Instrument Serif + Instrument Sans (V3 assets, prepared locally); no mono</td>
+</tr>
+<tr>
+<td>Palette / paper</td>
+<td><strong>V3</strong> (paper + ink + teal accent)</td>
+<td>Reuse warm paper as base</td>
+</tr>
+<tr>
+<td>Layout discipline</td>
+<td>V3 split editorial rail</td>
+<td>Evolve toward more negative space, fewer instruments</td>
+</tr>
+<tr>
+<td>Decorative microtext</td>
+<td>V4 worst, V3 present, V2 heavy</td>
+<td>Remove all non-functional labels</td>
+</tr>
+<tr>
+<td>Dossier/plans</td>
+<td>V3 SVG drawings</td>
+<td>Omit in V5 (scope restraint; record)</td>
+</tr>
+<tr>
+<td>V4 field plates</td>
+<td>V4</td>
+<td>Omit as lead imagery (illustrative); maquette carries V4&#39;s contribution</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>3. AUBE — audit</h2>
+<h3>3.1 Matched evidence</h3>
+<ul>
+<li><code>evidence/audit/aube-films-v1-v4.jpg</code>: 4 frames per generation sampled at matched relative times (14 / 36 / 58 / 80 %).</li>
+<li>Durations: V1 18.0 s, V2 20.0 s, V3 26.0 s, V4 25.0 s.</li>
+</ul>
+<h3>3.2 Reading</h3>
+<table>
+<thead>
+<tr>
+<th>Gen</th>
+<th>Strongest</th>
+<th>Weakest / to remove</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V1</td>
+<td>Bold poster typography &quot;Clockwork Unit / MINUIT 01&quot;; clear brand name in first seconds.</td>
+<td>Looks like a title sequence; product is a simple icon; no material truth; heavy type.</td>
+</tr>
+<tr>
+<td>V2</td>
+<td><strong>Most coherent room film:</strong> a consistent warm interior, the lamp in a real morning-evening-kept-light story; natural pacing; typography felt authored (&quot;Every evening, the sun leaves the room&quot;, &quot;Night arrives. The room keeps the last hour.&quot;). Best blind-critic preference in V3/V4 packs.</td>
+<td>Corner micro-labels every frame (&quot;ATELIER AUBE — …&quot;, &quot;MINUIT 01 — …&quot;, &quot;ARTICLE 01&quot;); small table copy; product geometry does not match later canonical lamp.</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Ambition: day→night room, brass ring becomes the &quot;O&quot;; material macro.</td>
+<td>Product identity changes between shots (room lamp / thick triplet macro / segmented ring); partly synthetic glass; <strong>type-quarantine interlude</strong> (dark cards, &quot;Verre soufflé&quot;, &quot;LE JOUR SE COUCHE&quot;) reads as two incompatible films; many corner labels.</td>
+</tr>
+<tr>
+<td>V4</td>
+<td><strong>Strongest product/material idea and campaign:</strong> one canonical MINUIT 01; optical type system (NUIT sorts through amber lens, ring rolls across page into AUBE); consistent warm palette; best lockup.</td>
+<td><strong>Most text-saturated film of all four.</strong> Frame inventory (<code>final-contact-sheet.jpg</code>): top-left running micro-label in nearly every frame, captions inside picture (&quot;Une feuille, un mot encore dans l&#39;ombre&quot;, &quot;Deux clics. La nuit se réchauffe.&quot;), three material &quot;stamps&quot; (&quot;LAITON TOURNÉ…&quot;, &quot;VERRE SOUFFLÉ…&quot;, &quot;TRAVERTIN…&quot;), rail legend &quot;N · U · I · T → LA LUMIÈRE&quot;, K-temperature rail (2700 K / 2300 K / 2100 K), full editorial page copy (&quot;L&#39;HEURE juste&quot;, column text, &quot;2700 → 2100 K · DEUX CLICS&quot;), final lockup with 4+ lines. The visual storytelling is often carried by captions rather than picture.</td>
+</tr>
+</tbody></table>
+<h3>3.3 Root cause of the recurring typography weakness (hypothesis, supported by evidence)</h3>
+<p>Across V2–V4 the film-maker treats empty parts of the frame as a place to put a label: a running header, a micro-caption, a temperature readout, a material list. It reads as an attempt to signal sophistication. The V4 report itself lists &quot;micro labels are left-aligned with generous margins&quot; as a design decision — the owner named this as the recurring weakness. V5 therefore <strong>forbids on-screen text during picture construction</strong> and only afterwards allows ≤3 purposeful moments.</p>
+<h3>3.4 AUBE V5 decision</h3>
+<ul>
+<li>Typography-free master (18–20 s, 1080p24) with the canonical <code>createMinuit()</code> lamp, fewer/longer shots, tactile light and macro detail, new restrained non-musical sound; then a branded master adding at most three text moments (product name, campaign line, AUBE).</li>
+<li>Three new 5–8 s prototypes for the three axes (choreography / transformation / graphic-physical), of which only the third may carry one word.</li>
+<li>Keep the established V4 material/campaign language (warm amber, ink, travertine, brass) but strip the layout.</li>
+</ul>
+<h3>3.5 AUBE preservation matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Strongest version</th>
+<th>Decision for V5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Canonical product</td>
+<td><strong>V4</strong> <code>createMinuit()</code></td>
+<td>Reuse unchanged</td>
+</tr>
+<tr>
+<td>Material truth / macro lens</td>
+<td><strong>V4</strong> (V2 is warmest room)</td>
+<td>Reuse lighting rig ideas, refine glow</td>
+</tr>
+<tr>
+<td>Story clarity without captions</td>
+<td>V2 (room story) + V4 (product wake)</td>
+<td>New typography-free picture-led cut</td>
+</tr>
+<tr>
+<td>Brand name spelling / lockup</td>
+<td>V4 (&quot;AUBE&quot; on paper)</td>
+<td>Keep final AUBE moment; simpler lockup</td>
+</tr>
+<tr>
+<td>Campaign line</td>
+<td>V4 &quot;L&#39;heure juste.&quot;</td>
+<td>Reuse as one text moment</td>
+</tr>
+<tr>
+<td>Typography system</td>
+<td>V4 Bodoni Moda + Manrope (DM Mono removed)</td>
+<td>Use for ≤3 moments</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>V4 Node DSP (−16.5 LUFS)</td>
+<td>Adapt for V5 cue list; no music</td>
+</tr>
+<tr>
+<td>Prototypes</td>
+<td>V3/V4 three-axis prototypes</td>
+<td>New V5 prototypes, typography-free (one word allowed in #3)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. Cross-project unnecessary-complexity inventory</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Where present</th>
+<th>V5 policy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Miniature running labels / eyebrows / coordinates</td>
+<td>MARGINE V2–V4, CALA V3–V4, AUBE V2–V4</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Chips, badges, pills with numeric/technical data</td>
+<td>MARGINE V4 (&quot;TIDE DATUM −0.40 M&quot;), CALA V4</td>
+<td>Removed; only meaningful word states</td>
+</tr>
+<tr>
+<td>Fake technical specs / scales / material lists in UI</td>
+<td>MARGINE V4 footer stamp, AUBE V4 stamps</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Pre-filled editorial page copy inside products</td>
+<td>AUBE V4 &quot;L&#39;HEURE juste&quot; page</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Stacked overlay cards hiding the world</td>
+<td>CALA V4 resident cards + intro + notebook + timepiece</td>
+<td>Reduced to functional controls</td>
+</tr>
+<tr>
+<td>Live stats prose / engine credits</td>
+<td>CALA V3 (&quot;Forma-modelled · Three.js&quot;, stats panel text)</td>
+<td>Removed from default UI (kept behind <code>?stats=1</code>)</td>
+</tr>
+<tr>
+<td>Extra geography / mini-games / drawers beyond core</td>
+<td>CALA V4 interiors, notebook</td>
+<td>Not carried; V3 scope kept</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>5. Audit limitations</h2>
+<ul>
+<li>V1–V4 captures are different resolutions and aspect ratios; montage thumbnails are proportional, so relative scale on a sheet is not a statement about pixel sharpness.</li>
+<li>V4 has no ground-level capture of the square (only <code>?view=</code> teleports in source). V5 captures matched at V3 camera positions will provide the first true like-for-like V3/V5 fountain comparison; V4 can only be compared at its own aerial and portrait frames.</li>
+<li>Blind critic reports from B02–B04 were read, but this audit&#39;s conclusions are drawn from the images and source; previous scores are not used as evidence of quality.</li>
+<li>AUBE findings concern stills/contact frames; motion pacing was not judged in this audit (it is assessed in V5&#39;s blind review and remains for owner viewing).</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creative subtraction pass — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. Creative subtraction pass."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>Creative subtraction pass</h1>
+<p>Subtraction was done as an edit on every V5 before delivery — not as a checklist written afterwards. Before/after screenshots and text inventories are preserved in <code>evidence/</code> and rendered in the showcase.</p>
+<h2>1. AUBE V5 — from ~20 text items to 3 (or 0)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">V4 film</th>
+<th align="right">V5 branded cut</th>
+<th align="right">V5 typography-free cut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Distinct on-screen text items in the film</td>
+<td align="right">≥ 20 (plus the printed word <code>NUIT</code> on paper)</td>
+<td align="right"><strong>3</strong></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Text items in the busiest single frame</td>
+<td align="right">7+ (editorial page: headline, italic word, column copy, material line, temperature rail, edition line, running brand)</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Kinds of text present</td>
+<td align="right">corner brand, captions under picture, material stamps, rail legend, temperature rail, editorial page, final lockup lines</td>
+<td align="right">product name, campaign line, brand</td>
+<td align="right">none</td>
+</tr>
+</tbody></table>
+<p><strong>Removed from V4:</strong> running top-left/right brand marks in most frames; the caption &quot;Une feuille, un mot encore dans l&#39;ombre.&quot;; the printed NUIT paper and four travelling sorts; &quot;MINUIT 01 — instrument de lumière&quot;; the rail legend &quot;N · U · I · T → LA LUMIÈRE&quot;; the three material stamps (&quot;LAITON TOURNÉ…&quot;, &quot;VERRE SOUFFLÉ…&quot;, &quot;TRAVERTIN…&quot;); &quot;Deux clics. La nuit se réchauffe.&quot;; the 2700 K / 2300 K / 2100 K rail; the whole editorial page (&quot;L&#39;HEURE juste&quot;, column copy, &quot;Verre soufflé. Laiton massif. Travertin.&quot;, &quot;2700 → 2100 K · DEUX CLICS&quot;, &quot;MINUIT 01 — ÉDITION 04&quot;); the multi-line final lockup (&quot;AUBE — ATELIER DE LUMIÈRE, PARIS&quot;, &quot;VERRE SOUFFLÉ · LAITON MASSIF · TRAVERTIN&quot;). The viewer&#39;s own eyebrow, micro-hint and spec strip were also removed.</p>
+<p><strong>Kept / added (branded cut only):</strong></p>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th>Text</th>
+<th>Timing</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>MINUIT 01</code></td>
+<td>6.60 → 8.50 s (full at 7.20 s)</td>
+<td>product name at the moment the lamp wakes</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>L’heure juste.</code></td>
+<td>14.25 → 16.32 s (full at 14.95 s)</td>
+<td>campaign line, in the negative space of the wide night</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>AUBE</code></td>
+<td>17.45 → 19.38 s (full at 18.15 s)</td>
+<td>brand, held ~2 s beside the lit lamp, fades with picture</td>
+</tr>
+</tbody></table>
+<p>Spelling <code>AUBE</code> verified in code, stills, contact sheet and built HTML (<code>AUBOE</code> occurrences: 0). Before/after frames: <code>evidence/aube/v5/producer-check/final-sheet.jpg</code>, <code>evidence/aube/v5/contact-branded.jpg</code>, <code>contact-typography-free.jpg</code>; showcase sheet <code>assets/compare/aube-v4-v5.jpg</code>.</p>
+<h2>2. MARGINE V5 — 128 → 38 text elements</h2>
+<p>Automated DOM inventory at 1440×900 after a full scroll-through (visible leaf text elements):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th align="right">V4</th>
+<th align="right">V5</th>
+<th align="right">Change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Text elements</td>
+<td align="right">128</td>
+<td align="right"><strong>38</strong></td>
+<td align="right">−90 (−70%)</td>
+</tr>
+<tr>
+<td>Words</td>
+<td align="right">845</td>
+<td align="right"><strong>182</strong></td>
+<td align="right">−663 (−78%)</td>
+</tr>
+<tr>
+<td>Characters</td>
+<td align="right">4,521</td>
+<td align="right"><strong>1,008</strong></td>
+<td align="right">−78%</td>
+</tr>
+<tr>
+<td>Elements styled uppercase</td>
+<td align="right">45</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">removed</td>
+</tr>
+<tr>
+<td>Text under 12.5 px</td>
+<td align="right">62</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">removed</td>
+</tr>
+<tr>
+<td>Font families</td>
+<td align="right">Bodoni Moda, Manrope, DM Mono</td>
+<td align="right"><strong>Instrument Serif, Instrument Sans</strong></td>
+<td align="right">monospace removed</td>
+</tr>
+</tbody></table>
+<p><strong>Removed from V4:</strong> the hero&#39;s eyebrow &quot;TAVOLA DELLE MAREE · STUDY NO. 04 · DIGITAL MONOGRAPH&quot;, the &quot;TIDE DATUM −0.40 M&quot; chip, the tide readout (&quot;−0.40 m / BASSA MAREA&quot;), the numeric tide stops (−0.40 / ±0.00 / +1.00 / +2.10 with labels), the footer stamp &quot;SCALE 1:50 · BASSWOOD, PLASTER, ACRYLIC, WATER · WORKING MODEL, TAVOLA 04&quot;, the &quot;scroll to step back from the table&quot; hint, numbered work rows and all their plate/spec micro-captions, the four material cards with uppercase labels and Latin names, the workshop/manifest chips, the opening-hours list as a data table, all mono labels and every decorative overlay on imagery.</p>
+<p><strong>Kept (every remaining string has a job):</strong> wordmark and three nav links; one headline; one studio paragraph; one link; Casa Anfora heading + 3-sentence project text; &quot;The water table&quot;, four tide words (Bassa · Media · Alta · Equinozio) and one changing sentence; &quot;The same room, four hours.&quot; + four times (07:10 · 13:00 · 18:40 · 21:15); &quot;Selected work&quot; + three names, place·year and one line each; studio heading + two paragraphs; contact heading, email, cities; copyright.</p>
+<p><strong>Visible text after subtraction:</strong> 38 elements, 182 words; 0 uppercase-styled, 0 sub-12.5 px, 0 monospace, 0 chips, 0 coordinates, 0 fake specs. Before/after sheet: <code>assets/compare/margine-v4-v5.jpg</code>.</p>
+<h2>3. CALA LUME V5 — HUD cut to 11 elements</h2>
+<p>DOM text inventory (1440×900; includes closed drawer and hidden fallback):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th align="right">Stage 2 (before)</th>
+<th align="right">Stage 3 (after)</th>
+<th align="right">V3 original (reference)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Leaf text elements (DOM)</td>
+<td align="right">69</td>
+<td align="right"><strong>43</strong></td>
+<td align="right">63</td>
+</tr>
+<tr>
+<td>Words</td>
+<td align="right">211</td>
+<td align="right"><strong>130</strong></td>
+<td align="right">211</td>
+</tr>
+<tr>
+<td>Characters</td>
+<td align="right">973</td>
+<td align="right"><strong>561</strong></td>
+<td align="right">983</td>
+</tr>
+<tr>
+<td>Uppercase-styled elements</td>
+<td align="right">31</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">31</td>
+</tr>
+<tr>
+<td>Elements under 12.5 px</td>
+<td align="right">52</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">50</td>
+</tr>
+<tr>
+<td>Visible default HUD (ancestor-aware)</td>
+<td align="right">—</td>
+<td align="right"><strong>11 elements / 35 words</strong> (30 on mobile)</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td>Uppercase / tiny / monospace in default HUD</td>
+<td align="right">31 / 52 / yes</td>
+<td align="right"><strong>0 / 0 / 0</strong></td>
+<td align="right">31 / 50 / yes</td>
+</tr>
+</tbody></table>
+<p><strong>Removed in the subtraction pass:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Removed</th>
+<th>Kept / after</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hero caption</td>
+<td>eyebrow &quot;An island square, one hour before the passeggiata&quot;; second italic line &quot;The light does the rest.&quot;</td>
+<td>one serif line: <code>Wander slowly.</code></td>
+</tr>
+<tr>
+<td>Brand</td>
+<td>sub-line &quot;Piazza di San Lorenzo · Favignana · 19:10&quot; (and its live time span)</td>
+<td>emblem + <code>Cala Lume</code> wordmark</td>
+</tr>
+<tr>
+<td>Bottom hint</td>
+<td>dark pill, uppercase mono, separators, &quot;Shift hurry&quot;, &quot;pet Milo&quot;; the floating duplicate first-visit hint</td>
+<td>one quiet sentence-case line: <code>W A S D to wander · drag to look · E for postcards</code> (fades on first move)</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>&quot;38°07′N 13°22′E — Forma-modelled · Three.js&quot;</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><code>Stats</code> button and the stats panel from the default DOM</td>
+<td><code>Guided stroll</code>, <code>Postcards 0/6</code>; stats only via <code>?stats=1</code> (plain facts, no promo prose)</td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>&quot;CALA LUME V3 — piazza &amp; cove at golden hour&quot; + two-line poem</td>
+<td><code>Cala Lume</code> + <code>The stone is warming.</code> + progress note</td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td>coordinate/time kicker and six-postcard footer</td>
+<td><code>The square is still here.</code> + <code>Shown as a postcard for now.</code> + reason + retry</td>
+</tr>
+<tr>
+<td>Postcards / drawer</td>
+<td>&quot;CALA LUME&quot; micro-text inside the stamp, &quot;Cartolina illustrata · Cala Lume&quot; footer, uppercase mono kickers</td>
+<td>location, serif title, story, collection count</td>
+</tr>
+<tr>
+<td>Timepiece</td>
+<td>mono font, uppercase, separator dot</td>
+<td>hour in serif, phase in sans, six hour marks, play/pause</td>
+</tr>
+</tbody></table>
+<p>Before/after screenshots: <code>evidence/cala/subtraction/before-1440-hero.png</code>, <code>before-390-hero.png</code>, <code>before-1440-fountain.png</code> vs <code>after-1440-hero.png</code>, <code>after-390-hero.png</code>, <code>after-1440-fountain.png</code>, <code>after-1440-time-open.png</code>, <code>after-390-time-open.png</code>; showcase sheet <code>assets/subtraction/cala-before-after.jpg</code>.</p>
+<h2>4. What was deliberately NOT added</h2>
+<p>No new sections, characters, islands, interiors or capabilities were introduced to create an impression of scope. CALA LUME V5 has no interiors, notebook or extra geography (V4 features outside the V3 world); MARGINE V5 has no dossiers, plans or journal; AUBE V5 has no extra scenes, viewer chapters or copy.</p>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

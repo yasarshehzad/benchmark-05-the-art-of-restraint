@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Technical QA — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. Technical QA."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>Technical QA — Benchmark 05</h1>
+<p>All checks ran in real system Chrome (Playwright-core, headless, ANGLE Metal). Raw reports: <code>evidence/margine/final/qa-metrics-v2.json</code>, <code>evidence/cala/final/qa-v5.json</code>, <code>evidence/aube/site/qa-aube-v5.json</code>, <code>evidence/aube/v5/media-verify-final.json</code>, <code>evidence/cala/perf/*.json</code>.</p>
+<h2>1. Browser QA summary</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>MARGINE V5</th>
+<th>CALA LUME V5</th>
+<th>AUBE V5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Desktop viewport(s)</td>
+<td>1440×900, 1920×1080</td>
+<td>1440×900, 1920×1080</td>
+<td>1440×900</td>
+</tr>
+<tr>
+<td>Mobile viewport</td>
+<td>390×844</td>
+<td>390×844 (touch/coarse emulation)</td>
+<td>390×844</td>
+</tr>
+<tr>
+<td>Console errors</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Page errors</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Failed requests</td>
+<td>0</td>
+<td>0</td>
+<td>0 (non-range)</td>
+</tr>
+<tr>
+<td>Horizontal overflow</td>
+<td>none (1440, 390, 1920)</td>
+<td>none (1440, 390, 1920)</td>
+<td>none (1440, 390)</td>
+</tr>
+<tr>
+<td>Images / assets loaded</td>
+<td>15 / 15</td>
+<td>34 GLBs + fonts + textures</td>
+<td>5 films + 9 images + fonts</td>
+</tr>
+<tr>
+<td>Title / lang / meta</td>
+<td>present, <code>lang=&quot;en&quot;</code></td>
+<td>present, <code>lang=&quot;en&quot;</code></td>
+<td>present, <code>lang=&quot;fr&quot;</code></td>
+</tr>
+<tr>
+<td><code>h1</code> count</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Uppercase-styled labels in default UI</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Sub-12.5 px text in default UI</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Monospace in default UI</td>
+<td>0</td>
+<td>0 (<code>?stats=1</code> only)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>static copy → <code>repo/margine</code></td>
+<td><code>vite build</code> → <code>repo/cala-lume</code> (+ assets copied)</td>
+<td><code>vite build</code> → <code>repo/aube</code> + films</td>
+</tr>
+</tbody></table>
+<h2>2. Interaction QA</h2>
+<h3>MARGINE V5</h3>
+<ul>
+<li>Nav anchors <code>Work</code>, <code>Studio</code>, <code>Contact</code> all resolve to existing sections; no broken in-page anchors.</li>
+<li>Water table: all four states switch image + sentence; checked <code>bassa</code> → &quot;The reef stair shows itself.&quot; and <code>equinozio</code> → &quot;The sea enters the loggia.&quot;; buttons are 44×44 px minimum on mobile (tap-target check returns 0 small targets); keyboard-operable (<code>aria-pressed</code>, focus styles).</li>
+<li>Scroll reveals: after scroll-through, 0 elements remain hidden (<code>hiddenReveals: 0</code>); without JS nothing is hidden because reveal states depend on a <code>.js</code> class.</li>
+<li>1920×1080: no horizontal overflow; hero and gallery scale proportionally.</li>
+</ul>
+<h3>CALA LUME V5</h3>
+<ul>
+<li>Initial state: hour 19.17 (<code>golden</code>), label &quot;19:10 Golden hour&quot;, player at hero (1.6, 1.65, 19.0), yaw/pitch V3 defaults.</li>
+<li>Timepiece: opens/closes (button, Esc, outside click, canvas click); range slider Arrow keys change the hour <strong>without moving the player</strong>; <code>D</code> while the slider is focused does not walk; clicking the rail sets the hour; play advances the hour (13.0 → 13.34 in ~1.3 s) and stops cleanly; 22.5 → night, 13.0 → midday, 6.3 → dawn.</li>
+<li>Walk: canvas WASD moves the player 2.5 m in 0.5 s from hero; slider-focus conflict none.</li>
+<li>Postcards: <code>E</code> at the quay opens &quot;Postcards from the Quay&quot; (1/6), Esc closes; collection drawer opens (6 rows, count 1/6) and closes; second postcard visual state 2/6.</li>
+<li>Pet Milo: <code>__cala.petMilo()</code> → state <code>pet</code>, 7 hearts; postcard flow unaffected.</li>
+<li>Guided stroll: starts (<code>touring: true</code>, button &quot;Stop stroll&quot;) and stops cleanly.</li>
+<li>Views: hero/fountain/milo/harbor teleports match V3 coordinates.</li>
+<li>Staff mode: <code>?stats=1</code> mounts a plain-fact stats panel (60 fps, triangles, draw calls, position), absent from default DOM.</li>
+<li>Fallback: <code>?fallback=1</code> shows the designed static postcard fallback at 1440 and 390 (<code>__calaFallbackShown === true</code>, retry button present, no overflow, background art rendered); real WebGL failure path was already verified in V3 and is unchanged by Stage 1–3 (source <code>initRenderer</code>/<code>showFallback</code>/context-lost hooks inspected).</li>
+<li>Built output served on <code>:8776</code>: loads and runs at 60.1 fps, 0 errors.</li>
+</ul>
+<h3>AUBE V5</h3>
+<ul>
+<li>Film plays in-page (branded, 720p web): <code>currentTime</code> advanced, duration 19.5 s, 1280×720; typography-free and three prototypes are lazy <code>&lt;video preload=&quot;none&quot;&gt;</code> with posters.</li>
+<li>Interactive viewer iframe mounts a live canvas (same <code>lamp.js</code> factory), simplified overlay.</li>
+<li>All film/download links resolve; site QA 0 errors at 1440 and 390; no overflow; spelling check <code>AUBOE</code>: 0.</li>
+<li>AUBE spelling verified in film text code, stills, contact sheets and built HTML.</li>
+</ul>
+<h2>3. Media verification (AUBE V5 final, post craft-fix re-render)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th align="right">Duration</th>
+<th align="right">Frames</th>
+<th>Resolution</th>
+<th align="right">FPS</th>
+<th>Video</th>
+<th>Audio</th>
+<th align="right">Size</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>aube-v5.mp4</code> (branded master)</td>
+<td align="right">19.500 s</td>
+<td align="right">468</td>
+<td>1920×1080</td>
+<td align="right">24/1</td>
+<td>H.264 yuv420p</td>
+<td>AAC 48 kHz stereo</td>
+<td align="right">92.1 MB</td>
+</tr>
+<tr>
+<td><code>aube-v5-typography-free.mp4</code></td>
+<td align="right">19.500 s</td>
+<td align="right">468</td>
+<td>1920×1080</td>
+<td align="right">24/1</td>
+<td>H.264 yuv420p</td>
+<td>AAC 48 kHz stereo</td>
+<td align="right">92.6 MB</td>
+</tr>
+<tr>
+<td><code>aube-v5-proto-1-choreography.mp4</code></td>
+<td align="right">7.000 s</td>
+<td align="right">168</td>
+<td>1920×1080</td>
+<td align="right">24/1</td>
+<td>H.264 yuv420p</td>
+<td>AAC 48 kHz stereo</td>
+<td align="right">29.4 MB</td>
+</tr>
+<tr>
+<td><code>aube-v5-proto-2-transformation.mp4</code></td>
+<td align="right">7.500 s</td>
+<td align="right">180</td>
+<td>1920×1080</td>
+<td align="right">24/1</td>
+<td>H.264 yuv420p</td>
+<td>AAC 48 kHz stereo</td>
+<td align="right">33.5 MB</td>
+</tr>
+<tr>
+<td><code>aube-v5-proto-3-graphic.mp4</code></td>
+<td align="right">7.500 s</td>
+<td align="right">180</td>
+<td>1920×1080</td>
+<td align="right">24/1</td>
+<td>H.264 yuv420p</td>
+<td>AAC 48 kHz stereo</td>
+<td align="right">34.8 MB</td>
+</tr>
+<tr>
+<td><code>aube-v5-720.mp4</code> (web)</td>
+<td align="right">19.500 s</td>
+<td align="right">468</td>
+<td>1280×720</td>
+<td align="right">24/1</td>
+<td>H.264 yuv420p</td>
+<td>AAC 48 kHz stereo</td>
+<td align="right">2.55 MB</td>
+</tr>
+<tr>
+<td><code>aube-v5-typography-free-720.mp4</code> (web)</td>
+<td align="right">19.500 s</td>
+<td align="right">468</td>
+<td>1280×720</td>
+<td align="right">24/1</td>
+<td>H.264 yuv420p</td>
+<td>AAC 48 kHz stereo</td>
+<td align="right">2.54 MB</td>
+</tr>
+</tbody></table>
+<p>Loudness (final branded master, EBU R128): <strong>−16.6 LUFS integrated, −3.1 dBFS true peak, LRA 10.1</strong>. Typography-free audio is byte-identical to branded (same WAV); prototypes: P1 −16.4 / −4.3 dBFS, P2 −16.5 / −3.1, P3 −16.5 / −3.9. No music. All 1080p files are under GitHub&#39;s 100 MB per-file limit.</p>
+<p>Parity: the picture of the typography-free and branded masters comes from the same <code>renderAt(t)</code> timeline; the only conditional is the text layer; sampled source frames are byte-identical at non-text times (builder verification; <code>docs/reports/aube-film-builder.md</code>, <code>evidence/aube/v5/notes.md</code>).</p>
+<h2>4. Known gaps</h2>
+<ul>
+<li>CALA V5 was tested in headless desktop Chrome plus coarse-pointer emulation at 390×844; no physical phone or low-end integrated GPU was tested.</li>
+<li>CALA V5 auto-play re-renders the shadow map continuously; isolated-hour sampling is the measured 60 fps.</li>
+<li>AUBE motion, pacing and sound have not been judged by a human listener/viewer; blind critics saw stills only and marked motion/interaction/technical performance unassessed.</li>
+<li>MARGINE V5 was QA&#39;d at 1440, 390 and 1920; no Safari/Firefox run.</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CALA LUME V5 — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. CALA LUME V5."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>CALA LUME V5 — A world worth inhabiting</h1>
+<p><strong>Live:</strong> <code>cala-lume/index.html</code> (3D world, WebGL 2) · <strong>Source:</strong> <code>projects/cala-lume-v5/</code> (V3 base + three specialist stages) · <strong>Builders:</strong> <code>CALA-B1-atmosphere</code>, <code>CALA-B2-characters</code>, <code>CALA-B3-craft</code> (+ two same-session resume continuations) · <strong>Critics:</strong> <code>CALALUME-C1…C4</code> (two rounds)</p>
+<h2>1. What V5 is</h2>
+<p>V3&#39;s detailed square, quay and cove — 34 Forma V3 assets, the tiered fountain, majolica medallion and sampietrini paving, café terrace, loggia, market, harbour, lighthouse, boats, vegetation and Milo — restored as the <strong>base</strong>, with V4&#39;s genuine improvements ported on top:</p>
+<ol>
+<li><strong>Atmosphere (Stage 1):</strong> a deterministic seven-phase time-of-day script (dawn, morning, midday, afternoon, golden, dusk, night) over 5.5–23.5 h driving V3&#39;s sky, sea, fog, exposure, bloom/grade, windows, lantern emissives and 9 practical point lights; new clouds tint, stars, moon and halo; V3&#39;s golden hour is preserved value-for-value as the default (19:10). Default hero and all clean views match V3&#39;s cameras.</li>
+<li><strong>Residents &amp; life (Stage 2):</strong> V4&#39;s Assunta Caruso and Tomaso Vella ported to the flat V3 square with their looks, props, poses and a six-phase daily routine tied to the time rail — Assunta watering / sweeping / shelling peas / resting, Tomaso lighting lanterns (archery of the pole lantern onto the actual lamp glass) / carrying crates / mending nets / watching the beacon. A 19-node hub graph + colliders route their walks; phase changes walk if ≤ 14 m, otherwise re-place instantly. Clicking a resident opens a 3/4 portrait with one live caption line. Milo keeps V3&#39;s bench life, petting and postcard, with V4&#39;s material tuning and two extra one-shot clips (Groom, Stretch). V4&#39;s whole <code>Milo</code> class was deliberately not ported (V4 terrain/POI dependencies; would have replaced V3&#39;s working bench behaviour).</li>
+<li><strong>Craft &amp; subtraction (Stage 3):</strong> animated fountain water — three ripple/reflection surfaces driven by the atmosphere state, 20 falling stream ribbons, 276 droplet points and 40 expanding ripple rings in <strong>4 draw calls</strong>; HUD reduced to functional text; matched evidence; QA.</li>
+</ol>
+<p><strong>Not carried:</strong> V4&#39;s whole-island geography, cutaway interiors, notebook and resident dossier drawers (scope; the brief forbids expanding the island). V4&#39;s sunset atmosphere, day–night transitions, living behaviours, character functionality and exploration systems are preserved.</p>
+<h2>2. Regression recovery (V3 → V4 → V5)</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>V3</th>
+<th>V4</th>
+<th>V5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fountain</td>
+<td>Tiered Forma model, flat cyan water discs</td>
+<td>Same GLB re-materialed/flattened, seen from 60+ m; a ~40 px prop</td>
+<td>V3 Forma model, V3 camera, <strong>plus</strong> falling streams, rippling reflective surfaces, foam rings, droplets — visible at golden, midday, night</td>
+</tr>
+<tr>
+<td>Paving</td>
+<td>Majolica medallion + sampietrini + quay joints, per-face variation</td>
+<td>Procedural terrain with a flat colour ramp; small painted ring</td>
+<td>V3 ground untouched, matched 1:1 to V3 camera</td>
+</tr>
+<tr>
+<td>Props / vegetation / architecture</td>
+<td>Authored Forma GLBs with vertex-varied materials</td>
+<td>Same GLBs re-tuned flat and seen from aerial distance</td>
+<td>V3 assets, materials and batching untouched</td>
+</tr>
+<tr>
+<td>Harbour</td>
+<td>Detailed pier, boats, bollards, lighthouse, crates</td>
+<td>Rebuilt on terrain in code primitives</td>
+<td>V3 harbour untouched, now under a time-of-day sky</td>
+</tr>
+<tr>
+<td>Sunset &amp; night</td>
+<td>Not present (fixed golden hour)</td>
+<td>Strong sunset/dusk/night colour scripts</td>
+<td>Ported onto V3 sky/sea/lights; 20:15 rose-apricot sunset, 22:30 moonlit night with warm lanterns</td>
+</tr>
+<tr>
+<td>Residents</td>
+<td>None</td>
+<td>Assunta &amp; Tomaso on the island</td>
+<td>Same characters on the V3 square, fully in frame, with V3-scale grounding</td>
+</tr>
+<tr>
+<td>Milo</td>
+<td>Rig + 8 clips, bench, petting, postcard</td>
+<td>V4 state machine, errands, walk mode, pet close-up</td>
+<td>V3 behaviour kept + V4 material tuning + Groom/Stretch one-shots</td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td>Designed static postcard fallback</td>
+<td>Present (reported)</td>
+<td>Kept and simplified; <code>?fallback=1</code> verified at 1440 &amp; 390</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>63 text elements, 31 uppercase, 50 tiny</td>
+<td>53 elements, 11 uppercase, stacked cards</td>
+<td><strong>11 visible elements / 35 words</strong>, 0 uppercase, 0 tiny, 0 mono</td>
+</tr>
+</tbody></table>
+<h2>3. Craft revision after blind round 1</h2>
+<p>Round-1 critics (C1 79.6, C2 81.7) both ranked V5 first but flagged right-edge crowding in the golden-hour hero: Assunta watered the right-foreground pot and Tomaso stood at the east lamp partly cut by the frame at x ≈ 1415/1440 px. Staging fix in <code>residents.js</code>: Assunta now waters the geraniums by the loggia pot at (−9.4, 3.1) (standing −8.88, 3.58; projects to x ≈ 279 px), Tomaso lights the same east lamp from its near-left side (5.72, 11.3; body x ≈ 1320 px, pole top ≈ 1397 px, lamp ≈ 1415 px — fully inside), and a hub was added at (−7.5, 5.0). All golden/sunset/night/HUD captures were re-taken with unchanged cameras, the build rebuilt, perf re-measured (60.1 fps), and fresh round-2 critics ran on the rebuilt pack.</p>
+<h2>4. Performance</h2>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>View</th>
+<th align="right">FPS</th>
+<th align="right">Triangles (rendered)</th>
+<th align="right">Draw calls</th>
+<th align="right">Scene triangles</th>
+<th align="right">Meshes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V3 original</td>
+<td>hero</td>
+<td align="right">60.1</td>
+<td align="right">1,113,249</td>
+<td align="right">269</td>
+<td align="right">~1.09 M</td>
+<td align="right">368</td>
+</tr>
+<tr>
+<td>V4 original</td>
+<td>island hero</td>
+<td align="right"><strong>36.1</strong></td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>1,986,768</strong></td>
+<td align="right"><strong>11,016</strong></td>
+</tr>
+<tr>
+<td><strong>V5 built</strong></td>
+<td>hero</td>
+<td align="right"><strong>60.1</strong></td>
+<td align="right">1,159,127</td>
+<td align="right">359</td>
+<td align="right">1,142,560</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><strong>V5 built</strong></td>
+<td>overview</td>
+<td align="right"><strong>60.1</strong></td>
+<td align="right">1,193,599</td>
+<td align="right">432</td>
+<td align="right">1,142,560</td>
+<td align="right">—</td>
+</tr>
+</tbody></table>
+<p>Headless Chrome ANGLE Metal, 1440×900, 6 s rAF after 2.5 s settle. 60 fps median at every sampled hour in QA (dawn → night); 60 fps at 390×844 (177 calls). Water costs +4 draw calls / +4,640 triangles; residents +86 calls / ~34 k triangles (bodies merged per material).</p>
+<h2>5. Blind critics (stills, 85% weight coverage)</h2>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Round</th>
+<th align="right">V5</th>
+<th align="right">V3</th>
+<th align="right">V2</th>
+<th align="right">V4</th>
+<th>V5 rank</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CALALUME-C1</td>
+<td>1 (before staging fix)</td>
+<td align="right"><strong>79.59</strong></td>
+<td align="right">70.00</td>
+<td align="right">72.47</td>
+<td align="right">56.59</td>
+<td><strong>#1</strong></td>
+</tr>
+<tr>
+<td>CALALUME-C2</td>
+<td>1</td>
+<td align="right"><strong>81.65</strong></td>
+<td align="right">77.24</td>
+<td align="right">59.88</td>
+<td align="right">61.47</td>
+<td><strong>#1</strong></td>
+</tr>
+<tr>
+<td>CALALUME-C3</td>
+<td>2 (after staging fix, fresh)</td>
+<td align="right"><strong>81.18</strong></td>
+<td align="right">78.12</td>
+<td align="right">70.94</td>
+<td align="right">67.82</td>
+<td><strong>#1</strong></td>
+</tr>
+<tr>
+<td>CALALUME-C4</td>
+<td>2</td>
+<td align="right"><strong>78.70</strong></td>
+<td align="right">69.20</td>
+<td align="right">58.20</td>
+<td align="right">61.20</td>
+<td><strong>#1</strong></td>
+</tr>
+<tr>
+<td><strong>Aggregate (4 sessions)</strong></td>
+<td></td>
+<td align="right"><strong>80.28</strong></td>
+<td align="right">73.64</td>
+<td align="right">65.37</td>
+<td align="right">61.77</td>
+<td><strong>#1 unanimous</strong></td>
+</tr>
+</tbody></table>
+<p>Criteria means for V5 across the four sessions: craftsmanship <strong>84</strong>, art direction 78, preservation <strong>82</strong>, simplicity/restraint <strong>74</strong> (V4: 71 / 81 / 54 / 28). V4 is penalised hardest on restraint and preservation — the regression is visible even to a blind critic. V5&#39;s inter-critic spread is the narrowest in the pack (3.0 points).</p>
+<p><strong>Remaining weaknesses named by critics (kept in the record):</strong> visual busyness — cobbles, tiles, bunting and flowers leave little negative space; the V3 foreground bench back blocks the lower third in the fountain view; the chapel&#39;s timber door reads oddly; some boats/dock intersections and black outboard boxes look crude; characters read slightly stiff/toy-like at distance; moiré/dither on slatted benches and awnings. These are inherited V3 weaknesses or new-resident limits, not regressions; they are the next craft targets.</p>
+<h2>6. Evidence</h2>
+<ul>
+<li>Matched clean views at V3 cameras (1600×1000, <code>?ui=0</code>): <code>evidence/cala/final/v5-scene-{hero,fountain,cafe,harbor,loggia,overview,market,olive}.png</code>, <code>v5-golden-milo.png</code>.</li>
+<li>Atmosphere: <code>v5-sunset-hero.png</code>, <code>v5-sunset-harbor.png</code>, <code>v5-night-hero.png</code>, <code>v5-night-fountain.png</code>, <code>v5-midday-fountain.png</code>, <code>v5-dawn-hero.png</code>; Stage 1 hour series in <code>evidence/cala/atmos/</code>.</li>
+<li>Reverse comparison: V3 originals at <code>…/project-b-cala-lume-v3/screenshots-v3/clean/scene-*.png</code>; V4 evidence at <code>evidence/audit/cala-*.jpg</code>.</li>
+<li>Fountain: <code>evidence/cala/subtraction/fountain-before.png</code> vs <code>final/v5-scene-fountain.png</code> (identical camera).</li>
+<li>Characters: <code>evidence/cala/characters/</code> (golden-wide, Assunta/Tomaso golden &amp; close, midday, dawn, dusk, night, walking, Milo pet).</li>
+<li>HUD: <code>evidence/cala/subtraction/{before,after}-*</code>; fallback <code>final/fallback-{1440,390}.png</code>; QA <code>final/qa-v5.json</code>, <code>final/perf-water.json</code>, <code>evidence/cala/perf/*.json</code>.</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

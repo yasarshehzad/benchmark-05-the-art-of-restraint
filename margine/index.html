@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margine — Architecture studio, Palermo &amp; Lisbon</title>
+  <meta name="description" content="Margine is an architecture studio in Palermo and Lisbon, designing public rooms, bathhouses and quiet houses along the Mediterranean.">
+  <meta name="theme-color" content="#f3efe7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head wrap">
+    <a class="mark" href="#top" aria-label="Margine, back to top">Margine</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title">Architecture begins where one thing meets <em>another.</em></h1>
+        <p class="hero__lede">Margine is an architecture studio in Palermo and Lisbon. We design public rooms, bathhouses and quiet houses along the Mediterranean.</p>
+        <a class="text-link" href="#work">See the work <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero__frame">
+        <img src="assets/img/hero.jpg" width="2400" height="1350" fetchpriority="high" alt="Casa Anfora at golden hour: three stone arches of the loggia face a still pool, with lemon trees in terracotta pots and the sea beyond.">
+      </figure>
+    </section>
+
+    <section class="anfora section" id="work" aria-labelledby="anfora-title">
+      <div class="wrap">
+        <div class="chapter-intro reveal">
+          <h2 id="anfora-title">Casa Anfora, Favignana.</h2>
+          <p>A public bathhouse whose lowest steps belong to the tide. At low water the reef stair shows itself; at equinox the sea enters the loggia.</p>
+        </div>
+
+        <div class="anfora-gallery">
+          <figure class="g-corte reveal">
+            <img src="assets/img/casa-bath.jpg" width="2100" height="1400" loading="lazy" decoding="async" alt="Casa Anfora's vaulted lower bath: a stone hall half-lit by a shaft of sun through an arched window, with bathers standing in still water.">
+          </figure>
+          <figure class="g-bath reveal">
+            <img src="assets/img/casa-detail.jpg" width="2100" height="1400" loading="lazy" decoding="async" alt="Detail of Casa Anfora: a tall terracotta urn and folded striped towels beside a tiled stair, with a brass handrail and a lit pendant under a stone arch.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="tide" aria-labelledby="tide-title">
+      <div class="wrap">
+        <h2 class="tide__title reveal" id="tide-title">The water table</h2>
+
+        <figure class="tide__stage reveal" data-tide>
+          <img class="is-active" data-tide-img="bassa" src="assets/tide/tide-low.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Architectural maquette of Casa Anfora on a dark walnut table; at low tide the water sits below the lowest steps.">
+          <img data-tide-img="media" src="assets/tide/tide-mean.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Casa Anfora maquette at mean tide, water filling the long basin in front of the arches." aria-hidden="true">
+          <img data-tide-img="alta" src="assets/tide/tide-high.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Casa Anfora maquette at high tide, water covering the lower steps in front of the loggia." aria-hidden="true">
+          <img data-tide-img="equinozio" src="assets/tide/tide-equinox.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Casa Anfora maquette at the equinox tide, water risen into the loggia among the columns." aria-hidden="true">
+        </figure>
+
+        <div class="tide__controls reveal">
+          <div class="tide__states" role="group" aria-label="Water level">
+            <button class="tide__btn" type="button" data-tide-state="bassa" aria-pressed="true">Bassa</button>
+            <button class="tide__btn" type="button" data-tide-state="media" aria-pressed="false">Media</button>
+            <button class="tide__btn" type="button" data-tide-state="alta" aria-pressed="false">Alta</button>
+            <button class="tide__btn" type="button" data-tide-state="equinozio" aria-pressed="false">Equinozio</button>
+          </div>
+          <p class="tide__say" data-tide-say aria-live="polite">The reef stair shows itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours section" aria-labelledby="hours-title">
+      <div class="wrap">
+        <h2 class="hours__title reveal" id="hours-title">The same room, four hours.</h2>
+        <div class="hours__grid">
+          <figure class="reveal">
+            <img src="assets/img/hours/0710.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Casa Anfora at 07:10, pale morning light on the stone loggia and the still pool.">
+            <figcaption>07:10</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/img/hours/1300.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Casa Anfora at 13:00, high sun over the pool and the three arches.">
+            <figcaption>13:00</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/img/hours/1840.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Casa Anfora at 18:40, warm evening light across the loggia and the water.">
+            <figcaption>18:40</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/img/hours/2115.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Casa Anfora at 21:15, the arches lit from within beneath a violet night sky.">
+            <figcaption>21:15</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="works section" aria-labelledby="works-title">
+      <div class="wrap">
+        <h2 class="works__title reveal" id="works-title">Selected work</h2>
+
+        <article class="work reveal">
+          <figure class="work__img">
+            <img src="assets/img/corte.jpg" width="2100" height="1400" loading="lazy" decoding="async" alt="Corte Salina: a white courtyard with a blue door, lemon trees in terracotta pots and a shallow pool beside a shaded table.">
+          </figure>
+          <div class="work__info">
+            <h3>Corte Salina</h3>
+            <p class="work__meta">Favignana · 2024</p>
+            <p class="work__line">A courtyard house around a lemon tree.</p>
+          </div>
+        </article>
+
+        <article class="work work--flip reveal">
+          <figure class="work__img">
+            <img src="assets/img/soglia.jpg" width="2100" height="1400" loading="lazy" decoding="async" alt="Soglia at dusk: a low public building with timber screens, warm light behind an arched entrance and broad stone steps.">
+          </figure>
+          <div class="work__info">
+            <h3>Soglia</h3>
+            <p class="work__meta">Palermo · 2023</p>
+            <p class="work__line">A threshold that keeps the evening.</p>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <figure class="work__img">
+            <img src="assets/img/stanza.jpg" width="2100" height="1400" loading="lazy" decoding="async" alt="Stanza at dusk: a dark stone room with a large round window framing the setting sun over the sea, an urn and a low bench.">
+          </figure>
+          <div class="work__info">
+            <h3>Stanza</h3>
+            <p class="work__meta">Lisbon · 2022</p>
+            <p class="work__line">One round window, one wall, one hour of sun.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="studio section" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio__grid">
+        <div class="studio__copy reveal">
+          <h2 id="studio-title">Small on purpose.</h2>
+          <p>Margine is a small practice with studios in Palermo and Lisbon. We work on public rooms, bathhouses and houses — buildings that meet the ground, the water or the street with care.</p>
+          <p>Most of what we do is decided by light, by the section, and by how people move through a room at five in the afternoon.</p>
+        </div>
+        <figure class="studio__frame reveal">
+          <img src="assets/img/soglia-interior.jpg" width="2100" height="1400" loading="lazy" decoding="async" alt="Inside Soglia: a vaulted market hall with terracotta piers, hanging lamps, produce stalls and people pausing in the last daylight.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap reveal">
+        <h2 id="contact-title">Write to us.</h2>
+        <a class="contact__mail" href="mailto:studio@margine.archi">studio@margine.archi</a>
+        <p class="contact__places">Palermo · Lisbon</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot wrap">
+    <p>© 2026 Margine</p>
+  </footer>
+</body>
+</html>

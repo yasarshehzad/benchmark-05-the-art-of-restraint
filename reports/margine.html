@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MARGINE V5 — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. MARGINE V5."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>MARGINE V5 — Quiet architectural confidence</h1>
+<p><strong>Live:</strong> <code>margine/index.html</code> in the Benchmark 05 showcase · <strong>Source:</strong> <code>projects/margine-v5/</code> (static HTML/CSS/JS) · <strong>Builder:</strong> <code>MARGINE-V5</code> agent + producer fix · <strong>Critics:</strong> <code>MARGINE-C1</code>, <code>MARGINE-C2</code></p>
+<h2>1. Direction</h2>
+<p>Three one-screen explorations were built before the site, each captured at 1440×900 and 390×844 (<code>evidence/margine/explorations/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Exploration</th>
+<th>Idea</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A · Paper Gallery</strong></td>
+<td>Warm off-white paper, a large quiet serif headline beside V3&#39;s luminous Casa Anfora render, generous margins, no interface chrome</td>
+<td><strong>Selected</strong> — the only direction that gives the architecture photograph first-viewport dominance without placing a letter over the building</td>
+</tr>
+<tr>
+<td><strong>B · Radically Simplified</strong></td>
+<td>Centred image, two-line headline, one link, ~70% empty paper</td>
+<td>Kept as a discipline (spacing, few words); felt under-powered as a studio&#39;s front door</td>
+</tr>
+<tr>
+<td><strong>C · Evening Gallery</strong></td>
+<td>Deep ink ground, wide serif, warm accent</td>
+<td>Rejected — spent the page&#39;s one dark moment on the hero before the water table could own it</td>
+</tr>
+</tbody></table>
+<p>Final language: paper <code>#f3efe7</code>, ink <code>#16191b</code>, one sea-green accent <code>#1f4f47</code>; Instrument Serif + Instrument Sans only; no monospace; one dark walnut band for the water table. Eight parts, nothing more: header, hero, Casa Anfora, the water table, the same room four hours, selected work, studio, contact.</p>
+<h2>2. What was kept and what was removed</h2>
+<ul>
+<li><strong>Kept from V3:</strong> the complete architectural render library (hero, bath hall, detail, courtyard, blue door, market interior, round window, four hours) and the light editorial confidence. V3&#39;s paper-and-ink palette returns as the site&#39;s base.</li>
+<li><strong>Kept from V4:</strong> the 1:50 maquette and its tide idea — reduced to a single full-width dark band with four word states (<code>Bassa · Media · Alta · Equinozio</code>) and one changing sentence. All numbers, &quot;TIDE DATUM&quot; chips, scale/material stamps and numeric stops are gone.</li>
+<li><strong>Corrected during producer review:</strong> the builder&#39;s first draft placed V3&#39;s <em>Corte Salina</em> images inside the <em>Casa Anfora</em> gallery (the V3 filenames <code>corte.jpg</code> / <code>salina-detail.jpg</code> belong to a different work). The gallery now shows only Casa Anfora imagery (<code>casa-bath.jpg</code>, <code>casa-detail.jpg</code>, four hours); Corte Salina keeps its courtyard and blue-door renders in selected work. Studio uses Soglia&#39;s market-hall interior (people in a room).</li>
+<li><strong>Removed:</strong> 90 of 128 text elements, 663 of 845 words, all 45 uppercase labels, all 62 sub-12.5 px captions, all mono text, every chip, stamp, coordinate, scale, plate number and fake technical line. Before/after inventory in the subtraction report.</li>
+</ul>
+<h2>3. Typography, space and motion</h2>
+<ul>
+<li>Desktop scale at 1440: 104 / 66 / 48 / 34 / 18.7 / 15 px; mobile at 390: 49 / 41 / 34 / 26 / 17 / 14 px. Only two families.</li>
+<li>Negative space is the main material: 161 px lead-in between sections on desktop, 84–176 px, 136 px between catalogue rows; the Casa Anfora detail image sits in a five-column block with the right half of the grid left empty on purpose.</li>
+<li>Motion: calm IntersectionObserver reveals (opacity + 18 px, 750 ms, once), 450 ms tide crossfade, native smooth anchors; no libraries; <code>prefers-reduced-motion</code> respected; content is never hidden without JS (reveal styles are gated by a <code>.js</code> class).</li>
+<li>Mobile: headline → paragraph → link → 4:3 image; full-bleed-like imagery; 2×2 hours grid; stacked catalogue rows; 44 × 44 px tide buttons.</li>
+</ul>
+<h2>4. Verification</h2>
+<ul>
+<li>Real Chrome QA at 1440×900, 390×844 and 1920×1080: 0 console errors, 0 page errors, 0 failed requests, no horizontal overflow, 15/15 images loaded, all anchors resolve, reveals all visible after scroll, 0 uppercase-styled elements, 0 monospace, 0 sub-12.5 px text, tide states switch correctly by click and keyboard, 0 small tap targets.</li>
+<li>Text inventory (DOM, 1440×900): <strong>38 elements · 182 words · 1,008 chars</strong> (V4: 128 · 845 · 4,521).</li>
+<li>Page height: 8,053 px desktop / 5,263 px mobile. No external requests.</li>
+</ul>
+<h2>5. Blind critics (stills, 85% weight coverage)</h2>
+<table>
+<thead>
+<tr>
+<th>Critic</th>
+<th align="right">V5 weighted</th>
+<th>V5 rank</th>
+<th>Best</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MARGINE-C1</td>
+<td align="right"><strong>89.06</strong></td>
+<td><strong>#1</strong> (V3 86.35, V4 74.00, V2 68.18)</td>
+<td>V5</td>
+<td>Art direction 84, preservation 92, simplicity 94, craft 88; &quot;the only candidate whose restraint, craft and resolution survive every presented view without needing labels or overlays&quot;. Calls the identity &quot;a relatively familiar editorial-monograph&quot; and the water-table image slightly softer.</td>
+</tr>
+<tr>
+<td>MARGINE-C2</td>
+<td align="right"><strong>80.41</strong></td>
+<td>#3 (V3 82.59, V2 80.71, V4 76.12)</td>
+<td>V3</td>
+<td>Simplicity <strong>95</strong> (highest in pack) and craftsmanship 83; penalises originality 73 and preservation 73 — reads the Paper Gallery as familiar and derivative of V3&#39;s imagery.</td>
+</tr>
+</tbody></table>
+<p><strong>Honest reading.</strong> V5 is the most restrained candidate by a wide margin and the aggregate is a near tie with V3 (84.7 vs 84.5). One critic ranks it first; the other still prefers V3 and V2 on originality. The owner&#39;s judgement on whether V5&#39;s confidence beats V3&#39;s richer editorial system is the decisive one.</p>
+<h2>6. Limits</h2>
+<ul>
+<li>Imagery is V3&#39;s render library and V4&#39;s maquette — no new architecture renders were produced; originality is compositional, not new asset generation.</li>
+<li>Motion and interaction were not scored by still critics (unassessed); only browser QA verifies behaviour.</li>
+<li>No Safari/Firefox testing.</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>

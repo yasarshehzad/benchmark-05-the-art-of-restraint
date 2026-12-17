@@ -1,0 +1,891 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blind critics — Benchmark 05</title><meta name="description" content="Benchmark 05 — The Art of Restraint. Blind critics."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3efe7'/%3E%3Cpath d='M18 44V20h8v18h20v6z' fill='%2316191b'/%3E%3C/svg%3E"><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 05</a><nav><a href="report.html">Report</a><a href="audit.html">Audit</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="subtraction.html">Subtraction</a><a href="critics.html">Critics</a><a href="performance.html">Performance</a><a href="qa.html">QA</a><a href="usage.html">Usage</a><a href="preservation.html">Preservation</a></nav></header><main><h1>Blind critics — Benchmark 05</h1>
+<p><em>Compiled 17 December 2026 04:43 UTC from fresh, read-only same-model critic sessions (<code>opencode-go/deepseek-v4.1-flash</code>).</em></p>
+<p><strong>Protocol.</strong> Four previous/current candidates per project were presented under neutral labels in seeded random order (<code>evidence/critics/pack-&lt;project&gt;/&lt;label&gt;/</code>). Images keep their native aspect ratio (letterboxed, never cropped) in the contact sheets; individual images are scaled proportionally. Each critic saw one project&#39;s pack only, was told not to read mappings or prior reports, and wrote its own JSON + Markdown files (<code>evidence/critics/results/</code>). Labels were re-shuffled independently for each project (the same seed happened to produce the same permutation for MARGINE and AUBE); mappings: <code>evidence/critics/mapping-*.json</code>.</p>
+<p><strong>Weighted criteria (as specified in the brief).</strong> Visual craftsmanship 30% · Art direction &amp; originality 20% · Preservation of previous quality 20% · Simplicity &amp; restraint 15% · Motion &amp; interaction 10% · Technical performance 5%. Motion/interaction and technical performance were marked <code>unassessed</code> (<code>null</code>) for all still/frame packs, so the reported weighted mean covers 85% of the nominal weight (0.30+0.20+0.20+0.15). Critics were required to penalise decorative micro-text under <em>Simplicity &amp; restraint</em> and to reserve 90+ for exceptional work.</p>
+<h2>1. Sessions</h2>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Evidence round</th>
+<th>Best candidate (true version)</th>
+<th>Ranking (weighted mean, version)</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AUBE-C1</code></td>
+<td>round 1 (pre-craft-fix film)</td>
+<td>V2</td>
+<td>V5 46.5, V4 64.0, V3 71.2, V2 85.2</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>AUBE-C2</code></td>
+<td>round 1 (pre-craft-fix film)</td>
+<td>V2</td>
+<td>V5 48.5, V4 72.3, V3 70.9, V2 86.3</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><code>AUBE-C3</code></td>
+<td>round 2 (post-craft-fix film, new fresh critics)</td>
+<td>V2</td>
+<td>V5 54.5, V4 74.9, V3 68.8, V2 82.0</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><code>AUBE-C4</code></td>
+<td>round 2 (post-craft-fix film, new fresh critics)</td>
+<td>V2</td>
+<td>V5 45.8, V4 56.7, V3 71.8, V2 83.3</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><code>CALALUME-C1</code></td>
+<td>single round</td>
+<td>V5</td>
+<td>V5 79.6, V4 56.6, V3 70.0, V2 72.5</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><code>CALALUME-C2</code></td>
+<td>single round</td>
+<td>V5</td>
+<td>V5 81.7, V4 61.5, V3 77.2, V2 59.9</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CALALUME-C3</code></td>
+<td>single round</td>
+<td>V5</td>
+<td>V5 81.2, V4 67.8, V3 78.1, V2 70.9</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><code>CALALUME-C4</code></td>
+<td>single round</td>
+<td>V5</td>
+<td>V5 78.7, V4 61.2, V3 69.2, V2 58.2</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><code>MARGINE-C1</code></td>
+<td>single round</td>
+<td>V5</td>
+<td>V5 89.1, V4 74.0, V3 86.3, V2 68.2</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><code>MARGINE-C2</code></td>
+<td>single round</td>
+<td>V3</td>
+<td>V5 80.4, V4 76.1, V3 82.6, V2 80.7</td>
+<td>medium</td>
+</tr>
+</tbody></table>
+<h2>MARGINE</h2>
+<h3><code>MARGINE-C1</code> — single round</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">88</td>
+<td align="right">84</td>
+<td align="right">92</td>
+<td align="right">94</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>89.06</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">89</td>
+<td align="right">85</td>
+<td align="right">90</td>
+<td align="right">78</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>86.35</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">80</td>
+<td align="right">92</td>
+<td align="right">62</td>
+<td align="right">54</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>74.00</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">74</td>
+<td align="right">72</td>
+<td align="right">67</td>
+<td align="right">53</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>68.18</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> B &gt; C &gt; D &gt; A (best: B → V5; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship B: it is the only candidate whose restraint, craft and resolution survive every presented view without needing labels or overlays to feel designed. Its weakness is a relatively familiar editorial-monograph identity and a slightly softer water-table image, so it lacks D&#39;s singular conceptual signature. C is close behind and technically more ambitious, while D would be the most original direction if its works imagery and hero legibility were brought up to the level of its maquette. I am comfortable with B over C, but the gap is modest enough that additional interaction evidence could change the ranking.</p>
+<ul>
+<li><strong>B = V5</strong> — strengths: Outstanding restraint: generous margins, one clear headline, one image and one link on the hero; Typography, warm neutral palette and composition stay precise across desktop and mobile views; The sequence from warm exterior to deep vaulted interior to the dark &#39;water table&#39; model is coherent and consistently well resolved · weaknesses: The quiet editorial-monograph idiom is familiar; it is less ownable than D&#39;s physical-maquette concept; The third view&#39;s model image is softer and less richly lit than the hero, with the model plaque cropped at the lower edge; The visual language is very understated, so the identity relies heavily on the serif headline and image selection</li>
+<li><strong>C = V3</strong> — strengths: Excellent craft across the full-bleed render, the typographic grid and the precise technical section drawing; The tide section is a coherent, content-bearing idea rather than decoration, and the mobile view preserves its composure; All presented views are crisp and resolved, with no visible drop in finish · weaknesses: The interface accumulates chips, dual CTAs, repeated &#39;01&#39; numerals, plate counts and labels, so the hero feels more managed than effortless; Decorative or redundant text such as &#39;Folio · 01&#39;, &#39;Field study · 02&#39;, &#39;08 PLATES — 2024–2026&#39; and the second large &#39;01&#39; could be removed; The tide handle and datum chip sit on top of the hero image and slightly compete with the architecture</li>
+<li><strong>D = V4</strong> — strengths: The dark working-maquette concept is the most distinctive and ownable direction in the pack; Hero model lighting, plaster and water materials, and the brass tide-gauge motif are genuinely crafted; The practice spread has strong editorial typography and a memorable serif-and-rust palette · weaknesses: The works view collapses in quality: its thumbnails are coarse, flat and cartoon-like compared with the hero maquette, and rounded image corners break the system; Hero copy overlaps the bright model, reducing contrast and legibility, while the large glass panel obscures much of the subject; Tiny ornamental copy is pervasive: coordinates, &#39;TAVOLA DELLE MAREE&#39;, scale/materials footer, &#39;SCROLL TO STEP BACK&#39;, and the &#39;ELEMENT WE KEEP DRAWING 01&#39; stat strip should go</li>
+<li><strong>A = V2</strong> — strengths: Coherent archival-plate / atlas concept with a consistent cream, rust and teal palette; The desktop atlas view is orderly and typographically confident, with a clear image-and-metadata split; Project facts are structured legibly in the detail view · weaknesses: Decorative microtext is everywhere: coordinates, plate numbers, figure captions, numbered nav items and the &#39;THRESHOLDS, TIDES &amp; PUBLIC ROOMS&#39; tag add noise without adding meaning; The full-width teal wash and oversized second MARGINE wordmark flatten the hero image and compete with the headline and body copy; The mobile view is overcrowded, and the render is noticeably simpler and less richly resolved than in B or C</li>
+</ul>
+<h3><code>MARGINE-C2</code> — single round</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">88</td>
+<td align="right">82</td>
+<td align="right">89</td>
+<td align="right">64</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>82.59</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">87</td>
+<td align="right">85</td>
+<td align="right">87</td>
+<td align="right">54</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>80.71</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">83</td>
+<td align="right">73</td>
+<td align="right">73</td>
+<td align="right">95</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>80.41</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">82</td>
+<td align="right">90</td>
+<td align="right">79</td>
+<td align="right">42</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>76.12</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> C &gt; A &gt; B &gt; D (best: C → V3; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship C: it has the strongest balance of finish, coherent art direction and view-to-view consistency, with the Tidal Section proving the concept beyond a styled hero. It still needs an editing pass to remove repeated tide-datum labels, fluff metadata and the redundant triple 01 numbering. A places a close second; B&#39;s superior restraint makes it a credible alternative and it would overtake A if its imagery held up beyond the hero, while D&#39;s originality is undermined by clutter and legibility problems.</p>
+<ul>
+<li><strong>C = V3</strong> — strengths: Most consistent quality across views: crisp photoreal architecture, polished folio and a precise, well-resolved technical section; Ownable threshold concept links photography, tide control and architectural drawing without feeling bolted on; Clean mobile composition and clear typographic hierarchy · weaknesses: Folio view is over-numbered: giant 01/04, list 01 and a second large 01 beside the project title are redundant decorative flourish; Hero repeats the tide-datum readout and carries an unnecessary location/date eyebrow and project chip; Filler metadata such as 08 PLATES — 2024—2026 adds visual sophistication without much value</li>
+<li><strong>A = V2</strong> — strengths: Precise editorial typography, plate framing and a coherent sand, teal and red-square visual system; Strong tide-overlay hero and well-composed mobile reflow; all three views remain crisp and intentional; Plate-atlas second view is a resolved, information-rich companion to the hero · weaknesses: Hero and margins are over-labelled with decorative microtext, chips, coordinates, numbered nav prefixes, repeated plate numbers and captions; Oversized wordmark, tide panel and paragraph compete with the architecture, leaving little negative space; The atlas concept leans on familiar archival-editorial styling</li>
+<li><strong>B = V5</strong> — strengths: Best restraint: generous whitespace, clean hierarchy and no decorative chips, fake specs or filler labels; Typography and split hero are confident and highly legible; functional tide tabs are the only micro-labels; Mobile views keep the calm editorial rhythm and transition cleanly between light and dark sections · weaknesses: Least distinctive art direction: familiar large-serif editorial layout with a standard dark portfolio interlude; Interior view exposes crude, mannequin-like foreground figures and less refined materials; The water-table maquette view is visibly softer and coarser than the hero, with lumpy low-poly foliage, so quality does not hold in every view</li>
+<li><strong>D = V4</strong> — strengths: Most original and coherent art direction: dark working-model monograph with brass, sand and rust palette; Elegant display typography and a strong practice spread with confident editorial voice; Maquette hero has distinctive material character and integrates the tide control into the tabletop world · weaknesses: Severe decorative microtext load: fake specs, coordinates, section eyebrows, duplicate tide readout, pseudo-technical footer and a stats strip including ELEMENT WE KEEP DRAWING 01; Headline crosses the pale maquette with weak contrast, the large glass card hides much of the model, and foliage is coarse; Secondary work thumbnails are less refined than the hero; mobile crops the maquette and leaves low-contrast mini-labels</li>
+</ul>
+<h3>MARGINE — aggregate across 2 critic session(s)</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th align="right">Mean weighted score</th>
+<th>Per-critic means</th>
+<th>Criteria means (craft / direction / preservation / restraint)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>V2</strong></td>
+<td align="right"><strong>74.44</strong></td>
+<td>C1 68.2, C2 80.7</td>
+<td>80 / 78 / 77 / 54</td>
+</tr>
+<tr>
+<td><strong>V3</strong></td>
+<td align="right"><strong>84.47</strong></td>
+<td>C1 86.3, C2 82.6</td>
+<td>88 / 84 / 90 / 71</td>
+</tr>
+<tr>
+<td><strong>V4</strong></td>
+<td align="right"><strong>75.06</strong></td>
+<td>C1 74.0, C2 76.1</td>
+<td>81 / 91 / 70 / 48</td>
+</tr>
+<tr>
+<td><strong>V5</strong></td>
+<td align="right"><strong>84.73</strong></td>
+<td>C1 89.1, C2 80.4</td>
+<td>86 / 78 / 82 / 94</td>
+</tr>
+</tbody></table>
+<p><strong>Aggregate winner:</strong> V5 (84.73).</p>
+<p><strong>Inter-critic spread (max − min weighted mean):</strong> V2 12.5, V3 3.8, V4 2.1, V5 8.7.</p>
+<p><strong>Disagreement:</strong> <code>MARGINE-C1</code> ranks V5 first; <code>MARGINE-C2</code> ranks V3 first.</p>
+<h2>CALA LUME</h2>
+<h3><code>CALALUME-C1</code> — single round</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">83</td>
+<td align="right">75</td>
+<td align="right">84</td>
+<td align="right">73</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>79.59</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">72</td>
+<td align="right">73</td>
+<td align="right">61</td>
+<td align="right">88</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>72.47</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">81</td>
+<td align="right">72</td>
+<td align="right">68</td>
+<td align="right">48</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>70.00</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">67</td>
+<td align="right">80</td>
+<td align="right">45</td>
+<td align="right">20</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>56.59</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> B &gt; A &gt; C &gt; D (best: B → V5; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship B: it has the richest, warmest and most consistently resolved world across all five clean views, with no interface clutter competing against it. It still needs tighter framing at the hero and square edges, more natural character poses and a few less familiar, less crowded world details. I considered A for its purer restraint and noted that C&#39;s first three views match B&#39;s world quality, but B is the strongest balance of craft and restraint; the A-versus-C gap is narrow enough that I would revisit it if C&#39;s HUD could be dismissed.</p>
+<ul>
+<li><strong>B = V5</strong> — strengths: Richest and most consistently resolved world: textured cobbles, layered facades, fountain, cafe, lighthouse, boats, cat and lit interiors all hold up in close views.; Golden-hour and pink-evening lighting unify the set, with the evening view giving strong atmosphere and tonal depth.; No HUD: life is conveyed diegetically through people, flowers, produce, the cat and windows. · weaknesses: Hero crops the right-hand figures and clips the flower pot at the bottom edge; the square&#39;s oversized bright bench blocks the fountain base.; Character poses are stiff, and some boat and dock joins read as intersecting.; Bunting, pots, crates, signs and parasols crowd most sightlines, and the sun-baked Italian-village idiom is familiar.</li>
+<li><strong>A = V2</strong> — strengths: Clean, uncluttered frames with a coherent whitewash, cobalt and terracotta palette; no interface chrome anywhere.; Hero and square views have calm, balanced composition and soft, consistent daylight.; Tidy low-poly silhouettes and legible diegetic signage keep the scene easy to read. · weaknesses: Harbour and life views are under-built: two simple boats, a box bench, dome bollards and a basic cat.; Repeated white water streaks, clustered sphere clouds and mostly flat matte materials read as coarse next to the square.; Built-world richness drops sharply outside the square, so the strongest view&#39;s resolution does not carry through.</li>
+<li><strong>C = V3</strong> — strengths: First three views share the rich stone, awning, fountain, lighthouse and boat craft of the strongest world in the pack.; The clean hero is arguably better composed than B&#39;s, with no cropped figures and a balanced flower-pot accent.; Interface elements in the life view are crisp and legible at their intended size. · weaknesses: The life view buries the scene under header/location/time, Guided Stroll, Postcards 5/6, Stats, a prompt chip, a control legend and coordinate plus tech-credit micro-text.; The cat&#39;s paws perch awkwardly on the bench slats, and the &#39;Pet Milo&#39; chip&#39;s heavy black outline competes with the subject.; A generic glass-pill HUD and fake coordinate/tech-credit labels undercut the world&#39;s own character.</li>
+<li><strong>D = V4</strong> — strengths: The clean hero diorama is distinctive and richly staged: coastal hill town, lighthouse, quay, boats, plaza and terrace read as one crafted miniature world.; Editorial serif typography and a warm sepia palette give the interface a clear visual identity.; Strong depth and narrative staging in the clean hero view. · weaknesses: Three of four views bury the scene under large headline/body copy, chip rows, clock and slider, character cards, notification banners and footer chrome.; The life view collapses: dim sparse ground, a crude low-poly cat close-up, a blank gradient thumbnail, a ghosted card behind the modal and truncated &#39;Watching the harbour from the...&#39; copy.; At 20:08 the copy still says &#39;GOLDEN HOUR - ONE HOUR BEFORE THE PASSEGGIATA&#39; with static tags, while decorative fake specs such as &#39;Eight, warped fades&#39; and &#39;PETTINGS 1&#39; add noise.</li>
+</ul>
+<h3><code>CALALUME-C2</code> — single round</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">86</td>
+<td align="right">79</td>
+<td align="right">82</td>
+<td align="right">76</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>81.65</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">84</td>
+<td align="right">77</td>
+<td align="right">78</td>
+<td align="right">63</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>77.24</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">68</td>
+<td align="right">81</td>
+<td align="right">58</td>
+<td align="right">27</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>61.47</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">59</td>
+<td align="right">51</td>
+<td align="right">52</td>
+<td align="right">84</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>59.88</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> B &gt; C &gt; D &gt; A (best: B → V5; confidence: high).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship B: it is the only candidate that combines genuinely rich, cohesive world craft with clean, interface-free presentation across every view, including a strong evening frame and a resolved life shot. It still needs a pass on the harbour boat sterns/blue hull artefact, the slightly doll-like character faces and the crowded right foreground in the hero. My main disagreement with my own ranking is that D&#39;s clean hero is the most original single image here and its weighted mean sits close to A&#39;s; its HUD-heavy views and weak life shot keep it third, while B&#39;s margin over C rests partly on C&#39;s one HUD-covered life frame.</p>
+<ul>
+<li><strong>B = V5</strong> — strengths: Richest, best-resolved world craft: textured plaster and stone, timber, tiled roofs, market stalls, umbrellas, flowers, fountain, boats, lighthouse and layered piazza depth.; Warm golden-hour lighting with soft shadows, restrained bloom and an atmospheric sky gives the village a cohesive, inviting identity.; All five views stay at a similar level of finish, including a clean cat-on-bench life shot and a distinct dusk/evening piazza, with zero HUD or filler text. · weaknesses: Some hero-edge crowding: the foreground flower pot, half-cropped characters and lamp cluster compete at the right edge.; Harbour props show coarser moments: blocky black stern boxes on the boats and a rough blue mesh-like artefact on the right hull.; Characters are charming but slightly chibi/mannequin-like, especially faces and hands; the evening sky leans hot magenta.</li>
+<li><strong>C = V3</strong> — strengths: Shares B&#39;s richly modelled, warmly lit Mediterranean piazza and the same strong square, harbour and fountain detail.; Hero is crisp and calm without foreground figures, giving the architecture more room.; Cat model and harbour/piazza assets remain well resolved across the four views. · weaknesses: Life view adds HUD clutter that B avoids: header chips, controls legend, interaction prompt, &#39;POSTCARDS 5/6&#39;, &#39;STATS&#39;, and an especially gratuitous coordinate/tech credit &#39;38°07&#39;N 13°22&#39;E — FORMA-MODELLED · THREE.JS&#39;.; Same harbour defects as B: blocky stern boxes and rough blue hull artefact.; Hero loses some lived-in character without the figures, and the lone foreground flower pot reads as a placed prop.</li>
+<li><strong>D = V4</strong> — strengths: Most distinctive direction: an editorial golden-hour island diorama with a layered hillside village, lighthouse, pier, red tile roofs and rich miniature props.; Clean 1-hero is the single most striking composition in the pack, with warm depth, convincing atmospheric haze and careful foreground framing.; Typography has genuine editorial character and the dusk palette is appealing underneath the interface. · weaknesses: Overwhelming interface clutter in three of four views: giant slogan and paragraph, kicker labels, time scrubber, toast, three islander cards, duplicated stats and control legends.; Decorative micro-text and fake specs should all be removed: &#39;24° · WARM LIGHT, LOW TIDE · GOLDEN HOUR · EVERYONE IS OUT&#39;, &#39;38°07&#39;N 13°22&#39;E — HAND-BUILT IN CODE · THREE.JS&#39;, &#39;ORA D&#39;ORO&#39;, &#39;ONE HOUR BEFORE THE PASSEGGIATA&#39;, plus the dossier labels &#39;FUR / CLIPS / PETTINGS / FAVOURITE STEP&#39;.; Quality collapses in the life view: a toy-like cat, blurred flat ground, a large modal covering half the frame and a blank orange gradient block that looks unresolved.</li>
+<li><strong>A = V2</strong> — strengths: Clean, uncluttered frames with no non-diegetic interface; only small diegetic cafe and festa signs appear.; Hero and square views have a clear symmetrical composition, legible colour blocking and generous negative space.; Coherent saturated storybook palette carries consistently through the piazza views. · weaknesses: Primitive, low-detail geometry and flat untextured materials: simple facade boxes, disc clouds, plain bench, basic boats and bollards.; Lighting is flat compared with the richer candidates; little atmospheric depth, material response or ambient occlusion.; Harbour view is barren and the life view leans on a cat that looks like a soft cutout pasted onto an under-built bench.</li>
+</ul>
+<h3><code>CALALUME-C3</code> — single round</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">84</td>
+<td align="right">81</td>
+<td align="right">84</td>
+<td align="right">72</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>81.18</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">83</td>
+<td align="right">80</td>
+<td align="right">81</td>
+<td align="right">62</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>78.12</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">66</td>
+<td align="right">68</td>
+<td align="right">67</td>
+<td align="right">90</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>70.94</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">78</td>
+<td align="right">82</td>
+<td align="right">63</td>
+<td align="right">35</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>67.82</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> B &gt; C &gt; A &gt; D (best: B → V5; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> I would ship B: it has the deepest, most consistent world craft across every view, stays free of chrome, and shifts convincingly into evening light. It still needs cleaner boat/dock integration, subtler water and more breathing room in the square, plus better character modelling. My main disagreement is with my own placement of D: its hero is the most beautiful image here and its art direction is the most distinctive, but the UI-buried views, fake specs and weak 4-life close-up cost it heavily under this benchmark&#39;s restraint and preservation criteria.</p>
+<ul>
+<li><strong>B = V5</strong> — strengths: Highest overall world craft: textured facades, tile roofs, foliage, props, boats, lighthouse, figures and warm painterly lighting all hold together.; Every view is richly resolved and text-free, with 5-evening showing a confident, atmospheric colour shift.; Strong sense of place through lived-in detail and populated square, without non-diegetic labels. · weaknesses: Busy cobble, tile, bunting and flower patterns leave little negative space; compositions can feel crowded.; Harbour views have boat/dock intersections and flat water; some character limbs and fountain streams are crude.; The 2-square foreground bench back blocks the lower third and the church door reads as an odd wooden fan.</li>
+<li><strong>C = V3</strong> — strengths: Same rich, textured, painterly world as B; the first three views are clean and detailed.; Strong materials, roof tiles, foliage, market props and warm lighting across the square and harbour.; No decorative UI in the hero, square or harbour views. · weaknesses: 4-life abandons the clean presentation for heavy HUD chrome, including fake coordinates, a &#39;FORMA-MODELLED · THREE.JS&#39; badge, postcards/stats counters and a footer control strip.; The cat&#39;s tail bends at an awkward right angle, and the boats still sit loosely against the quay.; Hero lacks the figures that give B&#39;s square life, and the set stops before evening atmosphere.</li>
+<li><strong>A = V2</strong> — strengths: Clean, uncluttered frames with generous negative space and no interface chrome; the only text is diegetic signage.; Coherent bright storybook palette and a crisp, symmetrical hero composition.; The cat in 4-life is the most carefully modelled and appealing asset in the candidate. · weaknesses: Modelling is rudimentary: slab-like boats with black box cabins, bubble-cluster clouds, flat teal fountain water and untextured paving.; 3-harbour is sparse and exposes the coarse asset quality; 4-life&#39;s bench and quay are plain blocks.; Lighting and materials are flat and toy-like, with little surface richness or atmosphere.</li>
+<li><strong>D = V4</strong> — strengths: 1-hero is the strongest single image in the pack: a jewel-like golden-hour island diorama with rich palette, soft shadows and dense readable detail.; Distinctive editorial travel-journal art direction with handsome serif typography.; Cohesive miniature-world concept with clear landmarks and consistent warm palette. · weaknesses: Three of four views bury the world under overlays, chips, cards, counters, timers and fake specifications; only the hero is clean.; 4-life collapses into an apparently hovering cat on blank ground beside a large card with an empty gradient panel and stat tables (&#39;FUR / CLIPS / PETTINGS / FAVOURITE STEP&#39;).; Stale kicker &#39;ONE HOUR BEFORE THE PASSEGGIATA&#39; contradicts the 20:08 clock; remove fake coordinates, &#39;HAND-BUILT IN CODE · THREE.JS&#39;, notebook counts, toasts, time slider and the promotional body copy.</li>
+</ul>
+<h3><code>CALALUME-C4</code> — single round</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">82</td>
+<td align="right">76</td>
+<td align="right">80</td>
+<td align="right">74</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>78.70</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">76</td>
+<td align="right">75</td>
+<td align="right">66</td>
+<td align="right">52</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>69.20</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">70</td>
+<td align="right">82</td>
+<td align="right">52</td>
+<td align="right">28</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>61.20</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">55</td>
+<td align="right">56</td>
+<td align="right">46</td>
+<td align="right">84</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>58.20</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> B &gt; C &gt; D &gt; A (best: B → V5; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> I would ship B: it is the only candidate where textured, warmly lit world craft of the same level survives in every view, with zero interface clutter covering it. It still lacks crisper texture filtering (moire on flat planes in the square view), more convincing character models, and a better square composition that does not park a bench in front of the fountain. My main disagreement is with my own ranking&#39;s gap: D&#39;s single diorama frame is the most distinctive image in the pack and A is the most disciplined, but neither sustains that quality across its other views, and D buries its world under marketing copy and fake specs.</p>
+<ul>
+<li><strong>B = V5</strong> — strengths: Richest craft in the pack: textured stone, plaster and terracotta, real sun shadows, warm lamp and window glow, animated-looking fountain streams.; Detailed harbour with lighthouse, striped boats, oars, buoys, rope coils and grass tufts; the sleeping cat on the bench feels integrated with the world.; Evening view is a genuine lighting transformation, not a tint: pink sky, lit windows, lantern pools and a repositioned figure. · weaknesses: Square view: the foreground bench blocks the fountain, and dithered moire patterning is visible on the bench slats, awning and plaza tiles.; Characters are slightly stiff, toy-like and small against the architecture.; Harbour bollard and boat shading show banded grey artifacts; boat motors are plain black boxes.</li>
+<li><strong>C = V3</strong> — strengths: Same textured painterly world as B: strong stone, terracotta, foliage, fountain and harbour detail with warm golden light.; Hero view without figures is compositionally cleaner and calmer than B&#39;s populated hero.; Square and harbour views are clean, full-frame, with no interface. · weaknesses: Life view is a UI screenshot: the small walking cat on the bench is overlapped by HUD chrome, a dark vignette and a prompt pill.; Decorative text to remove: &#39;38°07&#39;N 13°22&#39;E — FORMA-MODELLED · THREE.JS&#39;, &#39;POSTCARDS 5/6&#39;, &#39;STATS&#39;, &#39;GUIDED STROLL&#39;, the full bottom control strip and &#39;Pet Milo — the quay cat&#39;.; Square view shows a faint pale rectangular tonal patch at lower-left and the same dithered moire on flat surfaces.</li>
+<li><strong>D = V4</strong> — strengths: Most original direction in the pack: an explorable miniature island diorama in golden-hour tilt-shift, with terracotta roofs, arch, lighthouse, quay and tiny bikes and figures.; The clean hero frame is memorable and ownable; the editorial serif headline is well set.; Warm apricot palette and miniature depth give it real charm. · weaknesses: Overwhelmed by interface and filler copy: giant headline plus paragraph over the world, eyebrow &#39;GOLDEN HOUR · ONE HOUR BEFORE THE PASSEGGIATA&#39;, fake specs &#39;24° · WARM LIGHT · LOW TIDE · GOLDEN HOUR · EVERYONE IS OUT&#39;, time scrubber, three character cards with captions, notebook pill, control strip, coordinates and &#39;HAND-BUILT IN CODE · THREE.JS&#39;.; Life view is weak: blurry low-detail ground, a crude low-poly kitten, a modal with an empty gradient placeholder block and ghosted panel text showing through behind it.; Decorative micro-data in the modal (&#39;CLIPS: Eight, warped fades&#39;, &#39;PETTINGS: 1&#39;, &#39;FAVOURITE STEP: The sixth&#39;) is pure ornament.</li>
+<li><strong>A = V2</strong> — strengths: Completely clean frames: no HUD, no overlay text; only diegetic signage such as the cafe and festa boards.; Coherent cheerful picture-book palette in hero and square; fountain, cafe awning and bunting read clearly.; Generous negative space in the paved foreground; confident, uncluttered composition. · weaknesses: Flat, untextured materials with almost no ambient occlusion or contact shadow; renders look like early low-poly CG.; Harbour view falls apart: boats are brown slabs with black box motors, and the water sparkles read as repeated white smear artifacts.; Life view uses a high-saturation, higher-detail cat that clashes with the flat bench, sea and blobby clouds; quality drops sharply from the square view.</li>
+</ul>
+<h3>CALA LUME — aggregate across 4 critic session(s)</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th align="right">Mean weighted score</th>
+<th>Per-critic means</th>
+<th>Criteria means (craft / direction / preservation / restraint)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>V2</strong></td>
+<td align="right"><strong>65.37</strong></td>
+<td>C1 72.5, C2 59.9, C3 70.9, C4 58.2</td>
+<td>63 / 62 / 56 / 86</td>
+</tr>
+<tr>
+<td><strong>V3</strong></td>
+<td align="right"><strong>73.64</strong></td>
+<td>C1 70.0, C2 77.2, C3 78.1, C4 69.2</td>
+<td>81 / 76 / 73 / 56</td>
+</tr>
+<tr>
+<td><strong>V4</strong></td>
+<td align="right"><strong>61.77</strong></td>
+<td>C1 56.6, C2 61.5, C3 67.8, C4 61.2</td>
+<td>71 / 81 / 54 / 28</td>
+</tr>
+<tr>
+<td><strong>V5</strong></td>
+<td align="right"><strong>80.28</strong></td>
+<td>C1 79.6, C2 81.7, C3 81.2, C4 78.7</td>
+<td>84 / 78 / 82 / 74</td>
+</tr>
+</tbody></table>
+<p><strong>Aggregate winner:</strong> V5 (80.28).</p>
+<p><strong>Inter-critic spread (max − min weighted mean):</strong> V2 14.3, V3 8.9, V4 11.2, V5 3.0.</p>
+<p><strong>Agreement:</strong> all sessions in this set rank the same version first (V5).</p>
+<h2>AUBE</h2>
+<h3><code>AUBE-C1</code> — round 1 (pre-craft-fix film)</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">93</td>
+<td align="right">87</td>
+<td align="right">89</td>
+<td align="right">62</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>85.18</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">77</td>
+<td align="right">84</td>
+<td align="right">56</td>
+<td align="right">63</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>71.24</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">68</td>
+<td align="right">76</td>
+<td align="right">58</td>
+<td align="right">48</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>64.00</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">44</td>
+<td align="right">42</td>
+<td align="right">34</td>
+<td align="right">74</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>46.47</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> A &gt; C &gt; D &gt; B (best: A → V2; confidence: high).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship A: it is the only candidate whose materials, light and product consistency hold at a high level across room wides, dusk, macro glass and dial detail, and its nightfall story reads immediately. What it still lacks is restraint: remove the corner metadata and invented specs (&#39;9 bubbles&#39;, &#39;11 hours&#39;, &#39;Edition 01&#39;) and give the opening headline room to breathe. I do not think A reaches the exceptional 90+ tier because that decoration undercuts its best images; C has the bolder art direction, but its broken-glass and clipped-text frames stop it from overtaking A.</p>
+<ul>
+<li><strong>A = V2</strong> — strengths: Most accomplished rendering in the pack: convincing marble, brass and amber glass, with the bubble-filled glass macro and the daylight-to-lamplight dusk pairing as standout views.; Clear, legible nightfall narrative across six consistent beats; the lamp holds its geometry, materials and colour from wide room shots to macro detail.; Confident editorial typography (high-contrast serif with italic accent) and warm, restrained colour grade. · weaknesses: Over-written: persistent corner metadata (&#39;PARIS — 16:42 · LATE OCTOBER&#39;, &#39;01 / 06 — THE ROOM&#39;, chapter numbers) and invented specifications (&#39;AMBER GLASS · Ø 180 MM · 2.4 MM WALL · 9 BUBBLES&#39;, &#39;11 HOURS OF WARM LIGHT&#39;, &#39;EDITION 01 — AUTUMN 2026&#39;) exist to sound precise rather than inform.; Opening frame crowds &#39;the room.&#39; against the subtitle and lamp ring; the paragraph loses legibility where it crosses the ring.; Floating dust motes in several shots and the &#39;2300K&#39; callout edge toward stock luxury-ad decoration.</li>
+<li><strong>C = V3</strong> — strengths: Boldest and most distinctive art direction: French grotesque/italic-serif typography, architectural grid, cool daylight against amber lamplight, and an ownable &#39;AUBE&#39; wordmark with a clock in place of the O.; The daylight room views (&#39;Le jour baisse.&#39;) and the closing dusk room with &#39;Quand la pièce s&#39;éteint, le jour reste.&#39; are genuinely handsome and well composed.; Good negative space on the large-type frames, with strong brand expression. · weaknesses: Quality is erratic: the exploded/broken-ring glass section is coarsely resolved and makes the product look damaged, one key frame is almost entirely black, and the mid-wipe &#39;La nuit n&#39;est&#39; frame reads as clipped text.; In one frame &#39;Il cherche le jour.&#39; reduces to a vertical bar before &#39;cherche le jour.&#39;, a visible typographic defect.; Decorative micro-text to remove: &#39;L&#39;ANNEAU TOURNE&#39;, &#39;LE VERRE SE SOUVIENT&#39;, &#39;CE QUI RESTE&#39;, &#39;PARIS — 18:47&#39;, repeated &#39;ATELIER DE LUMIÈRE — PARIS&#39; and the bottom spec strip.</li>
+<li><strong>D = V4</strong> — strengths: Ownable print-editorial idea: &#39;NUIT&#39; on paper, letter cards on a brass rail and the &#39;L&#39;HEURE juste&#39; poster with the lamp disc echoing the letterforms.; Brass ring closeups have convincing warm speculars and a strong dusk-atelier mood.; The &#39;L&#39;HEURE juste&#39; composition is a real design idea rather than a stock luxury layout. · weaknesses: Craft is uneven: floor/table grain reads as low-res streaks, the base close-up exposes a primitive knurled knob and plastic-looking ceramic, and some object edges are hard or jagged.; Cluttered typography: &#39;ÉDITION 04&#39;, repeated corner labels (&#39;AUBE — ATELIER DE LUMIÈRE, PARIS&#39;, material strips), temperature chips, &#39;instrument de lumière&#39;, the paragraph and three-line poster footers are filler labels and fake specifications.; Framing lets the &#39;AUBE&#39; paper text run off the bottom edge, and the hanging letter cards feel like a prop gimmick.</li>
+<li><strong>B = V5</strong> — strengths: Least cluttered text of the four: title, one line (&#39;L&#39;heure juste.&#39;) and end logo, nothing ornamental.; Single-object dark studio framing and warm/cool contrast in the lit tabletop views are a sensible, focused choice.; The final lit-lamp tabletop composition is readable at a glance. · weaknesses: Craft is visibly below the others: blocky gear-like dial, faceted rim and ceiling geometry, flat ceramic shading, smeared floor texture and a bright neon-like ring instead of amber glass.; Extremes fail: closeups are nearly black, while the full lamp blows out to white with a generic purple-orange gradient behind it.; Lamp proportions, ring assembly and lighting treatment shift between views, so quality does not survive the sequence.</li>
+</ul>
+<h3><code>AUBE-C2</code> — round 1 (pre-craft-fix film)</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">91</td>
+<td align="right">89</td>
+<td align="right">89</td>
+<td align="right">70</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>86.35</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">75</td>
+<td align="right">82</td>
+<td align="right">70</td>
+<td align="right">57</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>72.29</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">71</td>
+<td align="right">81</td>
+<td align="right">65</td>
+<td align="right">65</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>70.88</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">44</td>
+<td align="right">46</td>
+<td align="right">43</td>
+<td align="right">68</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>48.47</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> A &gt; D &gt; C &gt; B (best: A → V2; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship A: it is the only candidate whose craft and visual resolution hold in every frame, and its amber-hour story reads immediately. A still lacks restraint in its copy, so repeated chapter chrome, counters and invented specs should be stripped back to let the imagery and core lines breathe. D is the safer runner-up because its weakest views stay legible, although its cluttered spec panel nearly costs it second place. My main disagreement with my own ranking is D versus C: C&#39;s bold poster frames are more striking, but I rank it third because its near-black key frame and incomplete type frame fail the preservation test.</p>
+<ul>
+<li><strong>A = V2</strong> — strengths: Tactile, photographic rendering of brass, seeded amber glass and travertine, with soft window light and shadows that hold up in every sampled frame.; Coherent amber-hour art direction: high-contrast serif and italic paired with restrained mono captions, warm-to-blue-hour grade and consistent lamp design.; Story reads clearly from stills: daylight leaves the room, the lamp keeps it, macro glass and dial details explain the object, then night arrives. · weaknesses: Opening headline and subline crowd the lamp and partly overlap the brass ring, slightly reducing legibility.; Repeated chapter chrome, page counters, invented micro-specs and edition copy read as decorative sophistication rather than necessary information.; Closing card is dense with copy and repeats a claim already made by the headline.</li>
+<li><strong>D = V4</strong> — strengths: Ownable atelier/print concept: letterpress &#39;NUIT&#39; sheet, hanging brass letter tiles and an AUBE card, held together by a black-amber-cream-red palette.; Ring close-ups have strong brass highlights and the lamp is cleverly folded into the typography.; Core night-and-light idea is legible across the film&#39;s views. · weaknesses: Quality drops from glossy ring close-ups to a featureless plastic base and flat, streaked wood.; Cream &#39;HEURE juste&#39; panel is cluttered: &#39;HEURE&#39; is awkwardly cropped while the lamp overlaps it.; First two frames repeat &#39;NUIT&#39;, and dense micro-copy turns the panel into a spec sheet.</li>
+<li><strong>C = V3</strong> — strengths: Bold, confident editorial composition: cream grid title card and blue-hour room make strong use of negative space.; Clear day-to-night idea, stated through French copy that belongs to the brand rather than generic spec language.; Closing lockup integrates the lamp ring into the AUBE wordmark. · weaknesses: Typographic voice jumps between heavy grotesque, italic serif and plain sans, weakening coherence.; Near-black key frame is effectively unreadable and the &#39;La nuit n&#39;est&#39; frame is visibly incomplete.; Render detail is simpler than A; the glass interlude has a confusing black pill and a seemingly detached ring.</li>
+<li><strong>B = V5</strong> — strengths: Dark/warm palette gives the wide lit shots some night atmosphere.; Only three text overlays (&#39;MINUIT 01&#39;, &#39;L&#39;heure juste.&#39;, &#39;AUBE&#39;), with genuine negative space and no fake spec sheets.; Amber ring silhouette is recognisable across the wider views. · weaknesses: Craft is far below the pack: plastic-looking cream base, faceted toy-like gear knob, flat amber disc, clipped bloom and banded red/purple backgrounds.; Unusable or redundant frames: two near-identical base close-ups, murky ring interior, a defocused orange blob, and repeated lit wide shots.; No story or atelier identity develops beyond a product turntable; material and knob scale shift between views.</li>
+</ul>
+<h3><code>AUBE-C3</code> — round 2 (post-craft-fix film, new fresh critics)</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">87</td>
+<td align="right">84</td>
+<td align="right">86</td>
+<td align="right">64</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>82.00</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">78</td>
+<td align="right">85</td>
+<td align="right">70</td>
+<td align="right">62</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>74.90</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">73</td>
+<td align="right">80</td>
+<td align="right">60</td>
+<td align="right">57</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>68.80</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">52</td>
+<td align="right">50</td>
+<td align="right">45</td>
+<td align="right">78</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>54.50</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> A &gt; D &gt; C &gt; B (best: A → V2; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship A: it is the only candidate whose craft stays high in every frame, and its day-to-amber-to-night progression tells the whole story without the viewer needing to infer it. It still lacks restraint: strip the four-corner burn-in, the eyebrows and the spec chips, and pull the opening headline off the lamp ring. I slightly prefer D&#39;s letterpress idea as pure art direction, but D&#39;s legibility failures and flat final shot keep it behind A overall.</p>
+<ul>
+<li><strong>A = V2</strong> — strengths: Highest and most even finish across all twelve frames: window light and shadows in the room, warm amber hour, dusk blue night shot, macro glass with visible bubbles, base-and-dial close-up and end card all feel resolved.; Clear, legible story arc (sun leaves the room - lamp keeps the last hour - after sundown) carried by one consistent set and one consistent lamp.; Confident warm editorial palette and a high-contrast serif with a rust italic accent; the chapter structure reads cleanly. · weaknesses: Typographic collision in the opening frame: the italic &#39;the room.&#39; and the subhead sit on top of the lamp&#39;s brass ring, crowding the hero object.; Heavy decorative furniture: four-corner burn-in on every frame, uppercase eyebrows and spec-style lines read as styling for its own sake.; Inner light element shifts from a vertical frosted lozenge in the glass macro to a round glow on the end card; the plant reads slightly clay-like in close-up.</li>
+<li><strong>D = V4</strong> — strengths: Most original concept: letterpress NUIT blocks, paper sheets and the lamp&#39;s dial replacing a letter in &#39;L&#39;HEURE juste&#39; make the copy (&#39;elle rend l&#39;heure lisible&#39;) physical.; The &#39;L&#39;HEURE juste&#39; card is the single best composition in the pack; the base and lit-ring close-ups are tactile and richly lit.; Coherent cream, black and warm-brass system that ties set design, typography and product together. · weaknesses: Several labels fail contrast or legibility: &#39;MINUIT 01 - instrument de lumiere&#39; in white over the glow, the faint italic on the cream sheet, tiny temperature/spec lines.; Wood surface shows smeared procedural streaks; the black void studio and the crude rod holding the letter blocks are far less atmospheric than the opening or card frames.; Final lockup shot is small, dim and flat compared with the highs; blocks on the stand sit at uneven angles.</li>
+<li><strong>C = V3</strong> — strengths: Distinctive French editorial voice and the best colour idea in the pack: warm daylight and amber against a blue vase and blue italic.; The night room shots with the lamp&#39;s warm pool on the table are the strongest single images here, and the &#39;AUBE&#39; lockup with the ring as the O is a clever, ownable mark.; Copy earns its place: &#39;Le jour baisse&#39;, &#39;Il cherche le jour&#39;, &#39;Quand la piece s&#39;eteint, le jour reste.&#39; · weaknesses: Continuity breaks badly: stark cream grid cards with giant black grotesque (with tight, colliding letter pairs) abandon the cinematic world, and &#39;La nuit n&#39;est&#39; with fallen dashes reads as broken rather than designed.; Detached brass knob lying loose beside the base in the &#39;Il cherche le jour&#39; frame, and the exploded floating ring arcs around the bulb look like broken geometry.; Numerous near-invisible tracked micro-labels (&#39;L&#39;ANNEAU TOURNE&#39;, &#39;LE VERRE SE SOUVIENT&#39;, &#39;CE QUI RESTE&#39;, &#39;2300 K - 18 H&#39;) plus a dense end-card spec line.</li>
+<li><strong>B = V5</strong> — strengths: Most restrained text in the pack: only &#39;MINUIT 01&#39;, &#39;L&#39;heure juste.&#39; and the &#39;AUBE&#39; wordmark, no fake specs or filler labels.; Moody low-key lighting with some attractive brass highlights in the knob close-ups.; The clock-hand motif behind the ring gives the product some identity in the darker front views. · weaknesses: Craft is visibly below the rest of the pack: the white base reads as plain matte plastic, the knob&#39;s gear teeth are lumpy and irregular, and the horizon is a hard primitive curve.; Wide lit hero is blown out into a flat yellow blob that erases the dial and hand; the ring side-profile frame is muddy and nearly illegible.; Little story or context: no room, no narrative link between views beyond &#39;L&#39;heure juste.&#39;, and the end card is bare.</li>
+</ul>
+<h3><code>AUBE-C4</code> — round 2 (post-craft-fix film, new fresh critics)</h3>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>True version</th>
+<th align="right">Visual craftsmanship</th>
+<th align="right">Art direction &amp; originality</th>
+<th align="right">Preservation of previous quality</th>
+<th align="right">Simplicity &amp; restraint</th>
+<th align="right">Motion &amp; interaction</th>
+<th align="right">Technical performance</th>
+<th align="right">Weighted mean (cov. 0.85)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td><strong>V2</strong></td>
+<td align="right">87</td>
+<td align="right">85</td>
+<td align="right">86</td>
+<td align="right">70</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>83.29</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>V3</strong></td>
+<td align="right">75</td>
+<td align="right">83</td>
+<td align="right">66</td>
+<td align="right">58</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>71.76</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>V4</strong></td>
+<td align="right">57</td>
+<td align="right">62</td>
+<td align="right">56</td>
+<td align="right">50</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>56.71</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>V5</strong></td>
+<td align="right">42</td>
+<td align="right">34</td>
+<td align="right">36</td>
+<td align="right">82</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right"><strong>45.76</strong></td>
+</tr>
+</tbody></table>
+<p><em>Critic&#39;s ranking:</em> A &gt; C &gt; D &gt; B (best: A → V2; confidence: medium).</p>
+<p><em>Critic&#39;s recommendation:</em> Ship A: it sustains the highest and most even level of finish, and its single amber-hour idea is legible across every view. It still needs a cleaner hero frame where the headline clears the lamp, and its fake measurement/chapter micro-text should be cut. C is the more typographically adventurous alternative and could close the gap if its dark and broken text frames are transitional states that resolve in motion, but on the evidence here its finish is too uneven.</p>
+<ul>
+<li><strong>A = V2</strong> — strengths: Cohesive warm editorial direction carries one clear idea from late-afternoon room to lit night scene.; Amber-glass macro and night product shot are the most resolved, luminous views in the pack, with convincing brass, glass and paper materials.; Story is legible from the frames alone, and the serif/italic display type is confident and well paired with the quiet layout. · weaknesses: In 1-frame, &#39;the room.&#39; and the subtitle collide with the lamp ring, weakening the hero composition.; Repeated marginal metadata and chapter slugs (&#39;01 / 06 — THE ROOM&#39;, &#39;06 / 06 — MINUIT 01&#39;) are decorative furniture.; Pseudo-technical micro-copy (&#39;AMBER GLASS · Ø 180 MM · 2.4 MM WALL · 9 BUBBLES&#39;, &#39;18 HOURS OF WARM LIGHT&#39;) exists to sound sophisticated rather than to inform.</li>
+<li><strong>C = V3</strong> — strengths: Distinctive dual register: tactile sunlit atelier and glass close-ups cut against bold cream-grid typography.; Oversized &#39;LA NUIT&#39; frame is a confident, well-set piece of editorial composition.; Material rendering in the room and glass-shard views is genuinely refined. · weaknesses: Finish is uneven: 3-frame is nearly black with no usable detail, and the typographic grid frame is comparatively flat.; 1-frame crops the opening word so it reads &#39;| cherche le jour.&#39; with a grey/white split; contact frame 8 shows &#39;La nuit n&#39;est&#39; plus stray dashes and reads as a broken text state.; Over-inscribed with decorative micro-labels and fake spec chips (&#39;L&#39;ANNEAU TOURNE&#39;, &#39;CE QUE LA LUMIÈRE LAISSE&#39;, &#39;2 100 K · 18 H&#39;, material lists).</li>
+<li><strong>D = V4</strong> — strengths: Letterpress cards, brass stands and the &#39;N U I T&#39; tile arrangement give the pack a coherent editorial-object concept.; The wide N-U-I-T tabletop composition (1-frame) is the strongest single idea here.; Warm wood, brass and paper palette is consistent across the film&#39;s frames. · weaknesses: Craft drops sharply in the base close-up (2-frame): faceted knob teeth, coarse ring geometry and blurred, flat wood grain.; Compositions are clipped: lamp ring cut by the top edge in 1-frame and final paper card cut by the bottom edge, with blown ring highlights.; Most over-inscribed candidate: repeated &#39;AUBE — ATELIER DE LUMIÈRE, PARIS&#39;, &#39;VERRE SOUFFLÉ / LAITON MASSIF / TRAVERTIN&#39;, &#39;2700 – 2100 K · DEUX CLICS&#39;, &#39;ÉDITION 04&#39; and a body-copy paragraph are decoration or filler.</li>
+<li><strong>B = V5</strong> — strengths: Most restrained use of text: &#39;MINUIT 01&#39;, &#39;L&#39;heure juste.&#39; and &#39;AUBE&#39; are the only intrusions.; Dark stage gives the glowing ring clear silhouette separation in the final hero frames.; No fake specifications, chips or ornamental labels. · weaknesses: Under-modelled product: cream base reads as matte clay or plastic, while the ring exposes coarse faceting in close-up.; Lighting and finish are rough: blown orange bloom, purple halo, flat streaky ground plane and crude knurled knob.; Generic dark-product-render direction with no ownable idea; near-black views waste space rather than composing with it.</li>
+</ul>
+<h3>AUBE — aggregate across 4 critic session(s)</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th align="right">Mean weighted score</th>
+<th>Per-critic means</th>
+<th>Criteria means (craft / direction / preservation / restraint)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>V2</strong></td>
+<td align="right"><strong>84.20</strong></td>
+<td>C1 85.2, C2 86.3, C3 82.0, C4 83.3</td>
+<td>90 / 86 / 88 / 66</td>
+</tr>
+<tr>
+<td><strong>V3</strong></td>
+<td align="right"><strong>70.67</strong></td>
+<td>C1 71.2, C2 70.9, C3 68.8, C4 71.8</td>
+<td>74 / 82 / 62 / 61</td>
+</tr>
+<tr>
+<td><strong>V4</strong></td>
+<td align="right"><strong>66.98</strong></td>
+<td>C1 64.0, C2 72.3, C3 74.9, C4 56.7</td>
+<td>70 / 76 / 64 / 54</td>
+</tr>
+<tr>
+<td><strong>V5</strong></td>
+<td align="right"><strong>48.80</strong></td>
+<td>C1 46.5, C2 48.5, C3 54.5, C4 45.8</td>
+<td>46 / 43 / 40 / 76</td>
+</tr>
+</tbody></table>
+<p><strong>Aggregate winner:</strong> V2 (84.20).</p>
+<p><strong>Inter-critic spread (max − min weighted mean):</strong> V2 4.3, V3 3.0, V4 18.2, V5 8.7.</p>
+<p><strong>Agreement:</strong> all sessions in this set rank the same version first (V2).</p>
+<h2>Observed limitations</h2>
+<ul>
+<li><strong>Same-model critics.</strong> Every critic runs the same model family as the producer; scores are evidence of how that family reads the work, not independent human judgement and not owner acceptance.</li>
+<li><strong>Stills only.</strong> Motion, pacing, sound, interaction and measured performance were not assessed (weight coverage 85%). AUBE was judged on a 12-frame contact sheet plus three key frames; two of the 12 sampled frames can land inside deliberate transitions.</li>
+<li><strong>Pack sensitivity.</strong> The same film can score very differently depending on which frames are sampled — proved in Benchmark 04 (pilot crop defect; AUBE variance 75–91). AUBE round 1 vs round 2 here must be read with that in mind; the round-2 pack is a new sample of a re-rendered film.</li>
+<li><strong>Preservation criterion is blind by definition.</strong> Critics cannot know which candidate is the earlier version; they judge whether craft survives across the views shown. Producer-side regression recovery is documented separately in the comparative audit, subtraction and performance reports.</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 05 — The Art of Restraint · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a></span></footer></body></html>
